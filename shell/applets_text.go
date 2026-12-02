@@ -19,8 +19,8 @@ import (
 	"unicode"
 
 	"github.com/0magnet/afero"
-	"github.com/0magnet/sh/v3/interp"
-	"github.com/0magnet/sh/v3/syntax"
+	"mvdan.cc/sh/v3/interp"
+	"mvdan.cc/sh/v3/syntax"
 )
 
 // command is one run of a text applet: its name, arguments and streams.

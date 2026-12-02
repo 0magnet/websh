@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/0magnet/sh/v3/interp"
+	"mvdan.cc/sh/v3/interp"
 )
 
 // runOS runs one line in a fresh shell on the OS, and returns what it wrote

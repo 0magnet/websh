@@ -15,9 +15,9 @@ import (
 	"time"
 
 	"github.com/0magnet/afero"
-	"github.com/0magnet/sh/v3/expand"
-	"github.com/0magnet/sh/v3/interp"
-	"github.com/0magnet/sh/v3/syntax"
+	"mvdan.cc/sh/v3/expand"
+	"mvdan.cc/sh/v3/interp"
+	"mvdan.cc/sh/v3/syntax"
 )
 
 // Shell is an interpreter bound to a virtual filesystem.
@@ -78,6 +78,9 @@ type Shell struct {
 	pending strings.Builder // continuation lines of an incomplete input
 	// reportJobs is reportJobsSrc parsed once; see ReportJobs.
 	reportJobs *syntax.File
+	// historyList and historyClear are the line editor's; see UseHistory.
+	historyList  func() []string
+	historyClear func()
 	// exited records what Run found before it reset the runner. See Exited.
 	exited bool
 	// native is a shell on the OS (NewOS): its files are the machine's, and a
@@ -243,12 +246,12 @@ func (s *Shell) start(env []string, stdin io.Reader, stdout, stderr io.Writer, o
 	return nil
 }
 
-// UseHistory gives the interpreter's history builtin a history list. The
-// interpreter never reads input lines itself, so only the line editor above it
-// has one; call this with [LineEditor.History] and [LineEditor.ClearHistory]
-// once the editor exists.
+// UseHistory gives the history builtin a history list. The interpreter never
+// reads input lines itself, so only the line editor above it has one; call this
+// with [LineEditor.History] and [LineEditor.ClearHistory] once the editor exists.
 func (s *Shell) UseHistory(list func() []string, clear func()) error {
-	return interp.History(list, clear)(s.Runner)
+	s.historyList, s.historyClear = list, clear
+	return nil
 }
 
 // PopulateBin creates a stub file in /bin for every registered applet
@@ -281,8 +284,8 @@ func Seed(vfs afero.Fs) error {
 	files := map[string]string{
 		"/etc/motd": "welcome to websh — a bash-like shell running entirely in your browser\n",
 		"/home/user/readme.md": "# websh\n\n" +
-			"This shell is github.com/0magnet/sh (a fork of mvdan.cc/sh) running\n" +
-			"in WebAssembly behind an xterm-go terminal. The filesystem you are\n" +
+			"This shell is mvdan.cc/sh running in WebAssembly behind an\n" +
+			"xterm-go terminal. The filesystem you are\n" +
 			"looking at lives in memory.\n\n" +
 			"Things to try:\n" +
 			"  ls /bin        # every available command lives here\n" +
@@ -446,12 +449,22 @@ func (s *Shell) callHandler(ctx context.Context, args []string) ([]string, error
 	if len(args) > 0 && args[0] == "help" {
 		args = append([]string{"websh-help"}, args[1:]...)
 	}
+	if len(args) > 0 {
+		args = standInRename(args)
+	}
 	return args, nil
 }
 
 // execHandler dispatches commands to applets instead of the OS.
 func (s *Shell) execHandler(next interp.ExecHandlerFunc) interp.ExecHandlerFunc {
 	return func(ctx context.Context, args []string) error {
+		if run, ok := standIns[strings.TrimPrefix(args[0], standInPrefix)]; ok && strings.HasPrefix(args[0], standInPrefix) {
+			hc := interp.HandlerCtx(ctx)
+			if code := run(ctx, s, &hc, args[1:]); code != 0 {
+				return interp.ExitStatus(code)
+			}
+			return nil
+		}
 		if applet, ok := s.runsApplet(interp.HandlerCtx(ctx), args[0]); ok {
 			hc := interp.HandlerCtx(ctx)
 			code := applet.run(ctx, s, &hc, args[1:])

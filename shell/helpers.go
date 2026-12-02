@@ -12,7 +12,7 @@ import (
 	"strings"
 
 	"github.com/0magnet/afero"
-	"github.com/0magnet/sh/v3/interp"
+	"mvdan.cc/sh/v3/interp"
 )
 
 // Resolve makes path absolute against the shell's current directory.

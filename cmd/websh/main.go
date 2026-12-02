@@ -1,7 +1,7 @@
 //go:build js && wasm
 
 // websh: a bash-like shell running entirely in the browser —
-// github.com/0magnet/sh interpreting over an in-memory filesystem,
+// mvdan.cc/sh interpreting over an in-memory filesystem,
 // displayed by an xterm-go terminal.
 //
 // Almost nothing is left here. The terminal, the line editor and the command
@@ -18,7 +18,7 @@ import (
 
 	"github.com/0magnet/afero"
 	"github.com/0magnet/seat"
-	"github.com/0magnet/sh/v3/interp"
+	"mvdan.cc/sh/v3/interp"
 
 	"github.com/0magnet/websh/shell"
 	"github.com/0magnet/websh/web"

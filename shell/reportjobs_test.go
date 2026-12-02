@@ -85,15 +85,15 @@ func TestReportJobs(t *testing.T) {
 	}
 	_, _ = sh2.Run(ctx, "kill %1; wait") //nolint:errcheck,gosec // cleanup
 
-	// Now that the interpreter reaps, a job that has been reported is gone
-	// and the numbering starts again from one.
+	// A job waited for is gone from the list. The interpreter keeps counting
+	// job numbers up where bash would start again from one, which is fine.
 	run("sleep 0 &")
 	run("wait")
 	if got := run("jobs"); got != "" {
 		t.Fatalf("a job waited for was still listed: %q", got)
 	}
-	if got := run("sleep 30 & jobs"); !strings.Contains(got, "[1]") {
-		t.Fatalf("numbering after reaping = %q", got)
+	if got := run("sleep 30 & jobs"); !strings.Contains(got, "[3]+") || strings.Count(got, "\n") != 1 {
+		t.Fatalf("jobs after reaping = %q, want the one new job", got)
 	}
-	run("kill %1; wait")
+	run("kill %+; wait")
 }

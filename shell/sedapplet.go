@@ -10,7 +10,7 @@ import (
 	"strings"
 
 	"github.com/0magnet/afero"
-	"github.com/0magnet/sh/v3/interp"
+	"mvdan.cc/sh/v3/interp"
 
 	"github.com/0magnet/websh/shell/sed"
 )

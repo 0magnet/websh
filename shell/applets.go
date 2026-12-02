@@ -14,9 +14,9 @@ import (
 	humanize "github.com/dustin/go-humanize"
 
 	"github.com/0magnet/afero"
-	"github.com/0magnet/sh/v3/expand"
-	"github.com/0magnet/sh/v3/interp"
 	"github.com/0magnet/u-root/pkg/ls"
+	"mvdan.cc/sh/v3/expand"
+	"mvdan.cc/sh/v3/interp"
 )
 
 // applet is a built-in utility. run returns the exit code.
