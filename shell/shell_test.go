@@ -311,7 +311,7 @@ func TestFindXargsHash(t *testing.T) {
 		t.Fatalf("xargs echo = %q", got)
 	}
 	got = run(t, "echo /etc/motd | xargs wc -l")
-	if strings.TrimSpace(got) != "1" {
+	if got != "1 /etc/motd\n" {
 		t.Fatalf("xargs wc = %q", got)
 	}
 	got = run(t, "printf hello | md5sum")

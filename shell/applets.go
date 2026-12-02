@@ -6,7 +6,6 @@ import (
 	"io"
 	"os"
 	"path/filepath"
-	"regexp"
 	"sort"
 	"strconv"
 	"strings"
@@ -37,17 +36,17 @@ func init() {
 		"cp":       {"copy files (-r recursive)", runCp},
 		"mv":       {"move/rename files", runMv},
 		"touch":    {"create files / update timestamps", runTouch},
-		"head":     {"first lines of files (-n count)", runHead},
-		"tail":     {"last lines of files (-n count)", runTail},
-		"wc":       {"count lines, words, bytes (-l -w -c)", runWc},
-		"grep":     {"search with regexps (-i -v -n -c)", runGrep},
+		"head":     {"first lines of files (-n count)", textApplet("head", commandHead)},
+		"tail":     {"last lines of files (-n count)", textApplet("tail", commandTail)},
+		"wc":       {"count lines, words, bytes (-l -w -c)", textApplet("wc", commandWordCount)},
+		"grep":     {"search with regexps (-i -v -n -c)", textApplet("grep", commandGrep)},
 		"seq":      {"print number sequences", runSeq},
-		"sort":     {"sort lines (-r reverse, -n numeric)", runSort},
-		"uniq":     {"filter repeated lines (-c count)", runUniq},
+		"sort":     {"sort lines (-r reverse, -n numeric)", textApplet("sort", commandSort)},
+		"uniq":     {"filter repeated lines (-c count)", textApplet("uniq", commandUnique)},
 		"tree":     {"directory tree", runTree},
-		"basename": {"strip directory from path", runBasename},
+		"basename": {"strip directory from path", textApplet("basename", commandBasename)},
 		"dirname":  {"strip filename from path", runDirname},
-		"date":     {"print the current time", runDate},
+		"date":     {"print the current time", textApplet("date", commandDate)},
 		"sleep":    {"delay for N seconds", runSleep},
 		"clear":    {"clear the terminal", runClear},
 		"env":      {"print the environment", runEnv},
@@ -421,151 +420,6 @@ func readLines(s *Shell, hc *interp.HandlerContext, args []string) ([]string, er
 	return lines, nil
 }
 
-// countArgs rewrites the count forms parseFlags cannot read — head -3 and
-// head -n3 — as -n 3.
-func countArgs(args []string) []string {
-	out := make([]string, 0, len(args)+1)
-	for _, a := range args {
-		num := strings.TrimPrefix(strings.TrimPrefix(a, "-"), "n")
-		if len(a) > 1 && a[0] == '-' && num != "" && strings.Trim(num, "0123456789") == "" {
-			out = append(out, "-n", num)
-			continue
-		}
-		out = append(out, a)
-	}
-	return out
-}
-
-func headTailCount(flags map[byte]bool, rest []string) (int, []string) {
-	n := 10
-	// support "-n 5" (parseFlags treats -n as flag; the count is the
-	// first rest arg if numeric)
-	if flags['n'] && len(rest) > 0 {
-		if v, err := strconv.Atoi(rest[0]); err == nil {
-			n = v
-			rest = rest[1:]
-		}
-	}
-	return n, rest
-}
-
-func runHead(ctx context.Context, s *Shell, hc *interp.HandlerContext, args []string) int {
-	flags, rest := parseFlags(countArgs(args))
-	n, rest := headTailCount(flags, rest)
-	lines, err := readLines(s, hc, rest)
-	if err != nil {
-		return fail(hc, "head", err)
-	}
-	if n < len(lines) {
-		lines = lines[:n]
-	}
-	for _, l := range lines {
-		fprintln(hc.Stdout, l)
-	}
-	return 0
-}
-
-func runTail(ctx context.Context, s *Shell, hc *interp.HandlerContext, args []string) int {
-	flags, rest := parseFlags(countArgs(args))
-	n, rest := headTailCount(flags, rest)
-	lines, err := readLines(s, hc, rest)
-	if err != nil {
-		return fail(hc, "tail", err)
-	}
-	if n < len(lines) {
-		lines = lines[len(lines)-n:]
-	}
-	for _, l := range lines {
-		fprintln(hc.Stdout, l)
-	}
-	return 0
-}
-
-func runWc(ctx context.Context, s *Shell, hc *interp.HandlerContext, args []string) int {
-	flags, rest := parseFlags(args)
-	var data []byte
-	var err error
-	if len(rest) == 0 {
-		data, err = io.ReadAll(hc.Stdin)
-	} else {
-		for _, arg := range rest {
-			var b []byte
-			b, err = afero.ReadFile(s.FS, resolveArg(hc, arg))
-			if err != nil {
-				break
-			}
-			data = append(data, b...)
-		}
-	}
-	if err != nil {
-		return fail(hc, "wc", err)
-	}
-	lines := strings.Count(string(data), "\n")
-	words := len(strings.Fields(string(data)))
-	bytes := len(data)
-	if !flags['l'] && !flags['w'] && !flags['c'] {
-		fprintf(hc.Stdout, "%7d %7d %7d\n", lines, words, bytes)
-		return 0
-	}
-	var out []string
-	if flags['l'] {
-		out = append(out, strconv.Itoa(lines))
-	}
-	if flags['w'] {
-		out = append(out, strconv.Itoa(words))
-	}
-	if flags['c'] {
-		out = append(out, strconv.Itoa(bytes))
-	}
-	fprintln(hc.Stdout, strings.Join(out, " "))
-	return 0
-}
-
-func runGrep(ctx context.Context, s *Shell, hc *interp.HandlerContext, args []string) int {
-	flags, rest := parseFlags(args)
-	if len(rest) == 0 {
-		fprintln(hc.Stderr, "grep: missing pattern")
-		return 2
-	}
-	pattern := rest[0]
-	if flags['i'] {
-		pattern = "(?i)" + pattern
-	}
-	re, err := regexp.Compile(pattern)
-	if err != nil {
-		return fail(hc, "grep", err)
-	}
-	lines, err := readLines(s, hc, rest[1:])
-	if err != nil {
-		return fail(hc, "grep", err)
-	}
-	count := 0
-	for i, l := range lines {
-		m := re.MatchString(l)
-		if flags['v'] {
-			m = !m
-		}
-		if m {
-			count++
-			if flags['c'] {
-				continue
-			}
-			if flags['n'] {
-				fprintf(hc.Stdout, "%d:%s\n", i+1, l)
-			} else {
-				fprintln(hc.Stdout, l)
-			}
-		}
-	}
-	if flags['c'] {
-		fprintln(hc.Stdout, count)
-	}
-	if count == 0 {
-		return 1
-	}
-	return 0
-}
-
 func runSeq(ctx context.Context, s *Shell, hc *interp.HandlerContext, args []string) int {
 	_, rest := parseFlags(args)
 	first, incr, last := 1, 1, 1
@@ -597,61 +451,6 @@ func runSeq(ctx context.Context, s *Shell, hc *interp.HandlerContext, args []str
 	for i := first; (incr > 0 && i <= last) || (incr < 0 && i >= last); i += incr {
 		fprintln(hc.Stdout, i)
 	}
-	return 0
-}
-
-func runSort(ctx context.Context, s *Shell, hc *interp.HandlerContext, args []string) int {
-	flags, rest := parseFlags(args)
-	lines, err := readLines(s, hc, rest)
-	if err != nil {
-		return fail(hc, "sort", err)
-	}
-	if flags['n'] {
-		sort.SliceStable(lines, func(i, j int) bool {
-			return numericKey(lines[i]) < numericKey(lines[j])
-		})
-	} else {
-		sort.Strings(lines)
-	}
-	if flags['r'] {
-		for i, j := 0, len(lines)-1; i < j; i, j = i+1, j-1 {
-			lines[i], lines[j] = lines[j], lines[i]
-		}
-	}
-	for _, l := range lines {
-		fprintln(hc.Stdout, l)
-	}
-	return 0
-}
-
-func runUniq(ctx context.Context, s *Shell, hc *interp.HandlerContext, args []string) int {
-	flags, rest := parseFlags(args)
-	lines, err := readLines(s, hc, rest)
-	if err != nil {
-		return fail(hc, "uniq", err)
-	}
-	var prev string
-	count := 0
-	flush := func() {
-		if count == 0 {
-			return
-		}
-		if flags['c'] {
-			fprintf(hc.Stdout, "%7d %s\n", count, prev)
-		} else {
-			fprintln(hc.Stdout, prev)
-		}
-	}
-	for _, l := range lines {
-		if count > 0 && l == prev {
-			count++
-			continue
-		}
-		flush()
-		prev = l
-		count = 1
-	}
-	flush()
 	return 0
 }
 
@@ -689,26 +488,12 @@ func runTree(ctx context.Context, s *Shell, hc *interp.HandlerContext, args []st
 	return 0
 }
 
-func runBasename(ctx context.Context, s *Shell, hc *interp.HandlerContext, args []string) int {
-	if len(args) == 0 {
-		fprintln(hc.Stderr, "basename: missing operand")
-		return 1
-	}
-	fprintln(hc.Stdout, filepath.Base(args[0]))
-	return 0
-}
-
 func runDirname(ctx context.Context, s *Shell, hc *interp.HandlerContext, args []string) int {
 	if len(args) == 0 {
 		fprintln(hc.Stderr, "dirname: missing operand")
 		return 1
 	}
 	fprintln(hc.Stdout, filepath.Dir(args[0]))
-	return 0
-}
-
-func runDate(ctx context.Context, s *Shell, hc *interp.HandlerContext, args []string) int {
-	fprintln(hc.Stdout, s.now().Format("Mon Jan  2 15:04:05 MST 2006"))
 	return 0
 }
 
