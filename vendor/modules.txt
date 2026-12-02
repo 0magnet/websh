@@ -6,20 +6,14 @@ github.com/0magnet/afero/mem
 # github.com/0magnet/bottle v0.0.1-0.20261128194400-933074d2002b
 ## explicit; go 1.24
 github.com/0magnet/bottle/proc
-# github.com/0magnet/calvin v0.0.1-0.20261125222219-4228c77b6748
+# github.com/0magnet/calvin v0.0.1-0.20261202204712-d5f13fc85265
 ## explicit; go 1.26.0
 github.com/0magnet/calvin
 github.com/0magnet/calvin/clihelp
-# github.com/0magnet/coloredcobra v1.0.4-0.20261012213101-faa6bd8f94c5
-## explicit; go 1.26.0
-github.com/0magnet/coloredcobra
 # github.com/0magnet/seat v0.0.0-20261123110925-c4459967b4de
 ## explicit; go 1.26
 github.com/0magnet/seat
-# github.com/0magnet/u-root v0.16.1-0.20261003214924-44e47b732754
-## explicit; go 1.26.6
-github.com/0magnet/u-root/pkg/ls
-# github.com/0magnet/winbox-go v0.0.1-0.20261126152900-d5f76c817f58
+# github.com/0magnet/winbox-go v0.0.1-0.20261202205821-e268184cfc65
 ## explicit; go 1.26.0
 github.com/0magnet/winbox-go
 # github.com/0magnet/wisp v0.0.0-20261123111726-3f9b5e8027cd
@@ -102,6 +96,9 @@ github.com/itchyny/gojq
 # github.com/itchyny/timefmt-go v0.1.9
 ## explicit; go 1.24
 github.com/itchyny/timefmt-go
+# github.com/ivanpirog/coloredcobra v1.0.2-0.20261108023330-9f19e1d2ab67
+## explicit; go 1.15
+github.com/ivanpirog/coloredcobra
 # github.com/lucasb-eyer/go-colorful v1.4.1
 ## explicit; go 1.12
 github.com/lucasb-eyer/go-colorful
@@ -126,6 +123,9 @@ github.com/spf13/cobra
 # github.com/spf13/pflag v1.1.0
 ## explicit; go 1.12
 github.com/spf13/pflag
+# github.com/u-root/u-root v0.16.1-0.20261202061034-b65ce18830e6
+## explicit; go 1.27.0
+github.com/u-root/u-root/pkg/ls
 # github.com/unixshells/mosh-go v0.5.2
 ## explicit; go 1.26.0
 github.com/unixshells/mosh-go

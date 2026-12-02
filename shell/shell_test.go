@@ -3,10 +3,11 @@ package shell
 import (
 	"context"
 
-	"github.com/0magnet/afero"
 	"strings"
 	"testing"
 	"time"
+
+	"github.com/0magnet/afero"
 )
 
 // run executes one or more lines in a fresh shell and returns stdout.
