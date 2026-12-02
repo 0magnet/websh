@@ -55,6 +55,9 @@ func init() {
 		"uname":    {"system information", runUname},
 		"hostname": {"print the hostname", runHostname},
 		"help":     {"list available commands", runHelp},
+		"tee":      {"copy stdin to stdout and files (-a append)", runTee},
+		"sh":       {"run a script in a subshell (sh -c script, sh file)", runSh},
+		"bash":     {"run a script in a subshell (bash -c script, bash file)", runSh},
 	}
 
 	// callHandler renames help to websh-help so that interp's own `help`
@@ -104,6 +107,9 @@ var ownApplets = map[string]bool{
 // PATH.
 func (s *Shell) runsApplet(hc interp.HandlerContext, name0 string) (applet, bool) {
 	a, ok := applets[filepath.Base(name0)]
+	if s.appletsLeftOut[filepath.Base(name0)] {
+		return a, false
+	}
 	if !ok || !s.native {
 		return a, ok
 	}
@@ -371,7 +377,7 @@ func runMv(ctx context.Context, s *Shell, hc *interp.HandlerContext, args []stri
 
 func runTouch(ctx context.Context, s *Shell, hc *interp.HandlerContext, args []string) int {
 	_, rest := parseFlags(args)
-	now := time.Now()
+	now := s.now()
 	for _, arg := range rest {
 		path := resolveArg(hc, arg)
 		if _, err := s.FS.Stat(path); err != nil {
@@ -702,7 +708,7 @@ func runDirname(ctx context.Context, s *Shell, hc *interp.HandlerContext, args [
 }
 
 func runDate(ctx context.Context, s *Shell, hc *interp.HandlerContext, args []string) int {
-	fprintln(hc.Stdout, time.Now().Format("Mon Jan  2 15:04:05 MST 2006"))
+	fprintln(hc.Stdout, s.now().Format("Mon Jan  2 15:04:05 MST 2006"))
 	return 0
 }
 
@@ -714,6 +720,12 @@ func runSleep(ctx context.Context, s *Shell, hc *interp.HandlerContext, args []s
 	secs, err := strconv.ParseFloat(args[0], 64)
 	if err != nil {
 		return fail(hc, "sleep", err)
+	}
+	if s.sleep != nil {
+		if err := s.sleep(ctx, time.Duration(secs*float64(time.Second))); err != nil {
+			return 130
+		}
+		return 0
 	}
 	select {
 	case <-time.After(time.Duration(secs * float64(time.Second))):
@@ -729,12 +741,17 @@ func runClear(ctx context.Context, s *Shell, hc *interp.HandlerContext, args []s
 }
 
 func runEnv(ctx context.Context, s *Shell, hc *interp.HandlerContext, args []string) int {
+	var lines []string
 	hc.Env.Each(func(name string, vr expand.Variable) bool {
-		if vr.Exported {
-			fprintf(hc.Stdout, "%s=%s\n", name, vr.String())
+		if vr.Exported && vr.IsSet() {
+			lines = append(lines, name+"="+vr.String())
 		}
 		return true
 	})
+	sort.Strings(lines)
+	for _, line := range lines {
+		fprintln(hc.Stdout, line)
+	}
 	return 0
 }
 
@@ -763,11 +780,19 @@ func runWhich(ctx context.Context, s *Shell, hc *interp.HandlerContext, args []s
 }
 
 func runUname(ctx context.Context, s *Shell, hc *interp.HandlerContext, args []string) int {
+	if s.uname != "" {
+		fprintln(hc.Stdout, s.uname)
+		return 0
+	}
 	fprintln(hc.Stdout, "websh wasm")
 	return 0
 }
 
 func runHostname(ctx context.Context, s *Shell, hc *interp.HandlerContext, args []string) int {
+	if s.hostname != "" {
+		fprintln(hc.Stdout, s.hostname)
+		return 0
+	}
 	fprintln(hc.Stdout, "websh")
 	return 0
 }
@@ -775,6 +800,9 @@ func runHostname(ctx context.Context, s *Shell, hc *interp.HandlerContext, args 
 func runHelp(ctx context.Context, s *Shell, hc *interp.HandlerContext, args []string) int {
 	names := make([]string, 0, len(applets))
 	for name := range applets {
+		if s.appletsLeftOut[name] {
+			continue
+		}
 		names = append(names, name)
 	}
 	sort.Strings(names)
@@ -785,4 +813,12 @@ func runHelp(ctx context.Context, s *Shell, hc *interp.HandlerContext, args []st
 	fprintln(hc.Stdout, "plus the shell builtins: cd pwd echo printf read exit export unset source test [ ...")
 	fprintln(hc.Stdout, "for those, bash-style: \x1b[1mbuiltin help\x1b[0m  (or \x1b[1mbuiltin help cd\x1b[0m for one)")
 	return 0
+}
+
+// now is the time of the clock of Options, the wall clock without one.
+func (s *Shell) now() time.Time {
+	if s.clock != nil {
+		return s.clock()
+	}
+	return time.Now()
 }

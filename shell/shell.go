@@ -12,6 +12,7 @@ import (
 	"path/filepath"
 	"strings"
 	"sync/atomic"
+	"time"
 
 	"github.com/0magnet/afero"
 	"github.com/0magnet/sh/v3/expand"
@@ -90,6 +91,15 @@ type Shell struct {
 
 	// ps1Start is PS1 as the shell started with it; see PS1.
 	ps1Start string
+
+	// clock, sleep, hostname and uname are the sources of date, touch, sleep,
+	// hostname and uname, see Options. Nil and empty are the defaults.
+	clock          func() time.Time
+	sleep          func(ctx context.Context, duration time.Duration) error
+	hostname       string
+	uname          string
+	appletsLeftOut map[string]bool
+	callFirst      func(ctx context.Context, args []string) ([]string, error)
 }
 
 // New creates a shell over the given filesystem (nil = fresh in-memory
@@ -103,21 +113,83 @@ func New(vfs afero.Fs, stdin io.Reader, stdout, stderr io.Writer, extraEnv ...st
 			return nil, err
 		}
 	}
-	s := &Shell{
-		FS:     vfs,
-		parser: syntax.NewParser(),
-	}
+	return NewWithOptions(Options{
+		FS:          vfs,
+		Stdin:       stdin,
+		Stdout:      stdout,
+		Stderr:      stderr,
+		Environment: append(append([]string(nil), environmentDefault...), extraEnv...),
+	})
+}
 
-	env := append([]string{
-		"HOME=/home/user",
-		"USER=user",
-		"HOSTNAME=websh",
-		"PATH=/bin",
-		"SHELL=/bin/websh",
-		"TERM=xterm-256color",
-		"PS1=$ ",
-	}, extraEnv...)
-	err := s.start(env, stdin, stdout, stderr,
+// environmentDefault is the environment of a shell made by New.
+var environmentDefault = []string{
+	"HOME=/home/user",
+	"USER=user",
+	"HOSTNAME=websh",
+	"PATH=/bin",
+	"SHELL=/bin/websh",
+	"TERM=xterm-256color",
+	"PS1=$ ",
+}
+
+// Options build a shell with NewWithOptions. The zero value of a field keeps
+// what New does, so an embedder sets only what it changes. An embedder that
+// needs the same output on every run, such as a deterministic executor, sets
+// Clock, Sleep, Hostname and Uname, and leaves out the applets that read a
+// terminal or the browser.
+type Options struct {
+	// FS holds the files. Required.
+	FS afero.Fs
+	// Stdin, Stdout and Stderr are the streams of the shell.
+	Stdin          io.Reader
+	Stdout, Stderr io.Writer
+	// Environment is the whole environment, "NAME=value" strings. Empty is
+	// the environment of New.
+	Environment []string
+	// Directory is the starting directory, /home/user when empty.
+	Directory string
+	// Clock is the time date prints and touch sets, time.Now when nil.
+	Clock func() time.Time
+	// Sleep waits for sleep, on the wall clock when nil.
+	Sleep func(ctx context.Context, duration time.Duration) error
+	// Hostname and Uname are what hostname and uname print, websh and
+	// "websh wasm" when empty.
+	Hostname, Uname string
+	// AppletsLeftOut are applet names this shell does not run.
+	AppletsLeftOut []string
+	// BinStubsSkipped leaves /bin alone, where New writes a file for each
+	// applet.
+	BinStubsSkipped bool
+	// CallFirst, when set, sees every simple command before the shell does
+	// and may replace its arguments, as interp.CallHandler.
+	CallFirst func(ctx context.Context, args []string) ([]string, error)
+}
+
+// NewWithOptions creates a shell from options.
+func NewWithOptions(options Options) (*Shell, error) {
+	s := &Shell{
+		FS:             options.FS,
+		parser:         syntax.NewParser(),
+		clock:          options.Clock,
+		sleep:          options.Sleep,
+		hostname:       options.Hostname,
+		uname:          options.Uname,
+		appletsLeftOut: map[string]bool{},
+		callFirst:      options.CallFirst,
+	}
+	for _, name := range options.AppletsLeftOut {
+		s.appletsLeftOut[name] = true
+	}
+	env := options.Environment
+	if len(env) == 0 {
+		env = environmentDefault
+	}
+	directory := options.Directory
+	if directory == "" {
+		directory = "/home/user"
+	}
+	err := s.start(env, options.Stdin, options.Stdout, options.Stderr,
 		interp.OpenHandler(s.openHandler),
 		interp.StatHandler(s.statHandler),
 		interp.ReadDirHandler2(s.readDirHandler),
@@ -127,10 +199,13 @@ func New(vfs afero.Fs, stdin io.Reader, stdout, stderr io.Writer, extraEnv ...st
 		// OS for one: in a browser that is process.cwd(), which throws, and
 		// under TinyGo a throw out of a JS call is a panic, not an error —
 		// every TinyGo build with a shell stopped as it started.
-		virtualDir("/home/user"),
+		virtualDir(directory),
 	)
 	if err != nil {
 		return nil, err
+	}
+	if options.BinStubsSkipped {
+		return s, nil
 	}
 	if err := s.PopulateBin(); err != nil {
 		return nil, err
@@ -357,6 +432,12 @@ func (s *Shell) readDirHandler(ctx context.Context, path string) ([]fs.DirEntry,
 // builtins that interp recognizes but does not implement (bash's
 // `help`), so our applets can take over.
 func (s *Shell) callHandler(ctx context.Context, args []string) ([]string, error) {
+	if s.callFirst != nil {
+		var err error
+		if args, err = s.callFirst(ctx, args); err != nil {
+			return args, err
+		}
+	}
 	if len(args) > 0 && args[0] == "help" {
 		args = append([]string{"websh-help"}, args[1:]...)
 	}
