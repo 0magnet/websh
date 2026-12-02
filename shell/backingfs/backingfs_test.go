@@ -182,3 +182,30 @@ func TestShellOnBacking(t *testing.T) {
 		t.Errorf("stdout %q, want %q; slept %v; stderr %q", stdout.String(), want, slept, stderr.String())
 	}
 }
+
+// TestShellSameOnEveryHost checks the output that once followed the host:
+// the ls -l owner, Windows path separators and awk's CRLF, and du's order.
+func TestShellSameOnEveryHost(t *testing.T) {
+	var stdout, stderr bytes.Buffer
+	sh, err := shell.NewWithOptions(shell.Options{
+		FS:               backingfs.New(mapBackingNew()),
+		Stdin:            strings.NewReader(""),
+		Stdout:           &stdout,
+		Stderr:           &stderr,
+		Environment:      []string{"HOME=/", "PATH=/bin"},
+		Directory:        "/",
+		BinStubsSkipped:  true,
+		LongListingOwner: "cx",
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	script := "printf abc > f; mkdir -p d/e; printf xy > d/e/g; ls -l; dirname /a/b/c.txt; cd d/e; cd ..; pwd; cd /; echo 'a 1' | awk '{print $2}'; du"
+	if _, err := sh.Run(context.Background(), script); err != nil {
+		t.Logf("run: %v", err)
+	}
+	want := "drwxr-xr-x\tcx\tcx\t0\tJan  1 00:00\td\n-rw-r--r--\tcx\tcx\t3\tJan  1 00:00\tf\n/a/b\n/d\n1\n3\t.\n0\td\n2\td/e\n"
+	if stdout.String() != want {
+		t.Errorf("stdout %q, want %q; stderr %q", stdout.String(), want, stderr.String())
+	}
+}

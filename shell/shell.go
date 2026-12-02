@@ -9,7 +9,7 @@ import (
 	"io"
 	"io/fs"
 	"os"
-	"path/filepath"
+	slashpath "path"
 	"strings"
 	"sync/atomic"
 	"time"
@@ -94,12 +94,13 @@ type Shell struct {
 
 	// clock, sleep, hostname and uname are the sources of date, touch, sleep,
 	// hostname and uname, see Options. Nil and empty are the defaults.
-	clock          func() time.Time
-	sleep          func(ctx context.Context, duration time.Duration) error
-	hostname       string
-	uname          string
-	appletsLeftOut map[string]bool
-	callFirst      func(ctx context.Context, args []string) ([]string, error)
+	clock            func() time.Time
+	sleep            func(ctx context.Context, duration time.Duration) error
+	hostname         string
+	uname            string
+	longListingOwner string
+	appletsLeftOut   map[string]bool
+	callFirst        func(ctx context.Context, args []string) ([]string, error)
 }
 
 // New creates a shell over the given filesystem (nil = fresh in-memory
@@ -161,6 +162,9 @@ type Options struct {
 	// BinStubsSkipped leaves /bin alone, where New writes a file for each
 	// applet.
 	BinStubsSkipped bool
+	// LongListingOwner is the owner and group ls -l prints for every file,
+	// with no host user lookup. Empty keeps the lookup of the platform.
+	LongListingOwner string
 	// CallFirst, when set, sees every simple command before the shell does
 	// and may replace its arguments, as interp.CallHandler.
 	CallFirst func(ctx context.Context, args []string) ([]string, error)
@@ -169,14 +173,15 @@ type Options struct {
 // NewWithOptions creates a shell from options.
 func NewWithOptions(options Options) (*Shell, error) {
 	s := &Shell{
-		FS:             options.FS,
-		parser:         syntax.NewParser(),
-		clock:          options.Clock,
-		sleep:          options.Sleep,
-		hostname:       options.Hostname,
-		uname:          options.Uname,
-		appletsLeftOut: map[string]bool{},
-		callFirst:      options.CallFirst,
+		FS:               options.FS,
+		parser:           syntax.NewParser(),
+		clock:            options.Clock,
+		sleep:            options.Sleep,
+		hostname:         options.Hostname,
+		uname:            options.Uname,
+		longListingOwner: options.LongListingOwner,
+		appletsLeftOut:   map[string]bool{},
+		callFirst:        options.CallFirst,
 	}
 	for _, name := range options.AppletsLeftOut {
 		s.appletsLeftOut[name] = true
@@ -385,10 +390,10 @@ func (s *Shell) Exited() bool { return s.exited }
 
 // resolve makes a path absolute against the interpreter cwd.
 func resolve(ctx context.Context, path string) string {
-	if filepath.IsAbs(path) {
-		return filepath.Clean(path)
+	if slashpath.IsAbs(path) {
+		return slashpath.Clean(path)
 	}
-	return filepath.Join(interp.HandlerCtx(ctx).Dir, path)
+	return slashpath.Join(interp.HandlerCtx(ctx).Dir, path)
 }
 
 // discard is a /dev/null ReadWriteCloser.

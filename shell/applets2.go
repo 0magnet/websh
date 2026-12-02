@@ -14,7 +14,7 @@ import (
 	"encoding/hex"
 	"io"
 	"os"
-	"path/filepath"
+	slashpath "path"
 	"strconv"
 	"strings"
 
@@ -166,35 +166,42 @@ func runDu(ctx context.Context, s *Shell, hc *interp.HandlerContext, args []stri
 		root = rest[0]
 	}
 	base := resolveArg(hc, root)
+	info, err := s.FS.Stat(base)
+	if err != nil {
+		return fail(hc, "du", err)
+	}
+	var dirs []string
 	dirTotals := map[string]int64{}
 	var grand int64
-	walkErr := afero.Walk(s.FS, base, func(p string, info os.FileInfo, err error) error {
+	var walk func(dir, shown string)
+	walk = func(dir, shown string) {
+		dirs = append(dirs, shown)
+		infos, err := afero.ReadDir(s.FS, dir)
 		if err != nil {
-			return nil
+			return
 		}
-		if !info.IsDir() {
-			dirTotals[filepath.Dir(p)] += info.Size()
-			grand += info.Size()
-		} else if _, ok := dirTotals[p]; !ok {
-			dirTotals[p] = 0
+		for _, fi := range infos {
+			child := slashpath.Join(shown, fi.Name())
+			if fi.IsDir() {
+				walk(slashpath.Join(dir, fi.Name()), child)
+				continue
+			}
+			dirTotals[shown] += fi.Size()
+			grand += fi.Size()
 		}
-		return nil
-	})
-	if walkErr != nil {
-		return fail(hc, "du", walkErr)
+	}
+	if info.IsDir() {
+		walk(base, root)
+	} else {
+		dirs = append(dirs, root)
+		dirTotals[root], grand = info.Size(), info.Size()
 	}
 	if flags['s'] {
 		fprintf(hc.Stdout, "%d\t%s\n", grand, root)
 		return 0
 	}
-	for dir, size := range dirTotals {
-		rel := dir
-		if r, err := filepath.Rel(base, dir); err == nil && r != "." {
-			rel = filepath.Join(root, r)
-		} else if r == "." {
-			rel = root
-		}
-		fprintf(hc.Stdout, "%d\t%s\n", size, rel)
+	for _, dir := range dirs {
+		fprintf(hc.Stdout, "%d\t%s\n", dirTotals[dir], dir)
 	}
 	return 0
 }

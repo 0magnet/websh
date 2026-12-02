@@ -12,7 +12,6 @@ import (
 	"io"
 	"os"
 	"path"
-	"path/filepath"
 	"regexp"
 	"slices"
 	"strconv"
@@ -936,7 +935,7 @@ func commandFind(cmd *command) int {
 			return
 		}
 		for _, entry := range entries {
-			walk(strings.TrimSuffix(shown, "/")+"/"+entry.Name(), filepath.Join(resolved, entry.Name()), entry.IsDir(), depth+1)
+			walk(strings.TrimSuffix(shown, "/")+"/"+entry.Name(), path.Join(resolved, entry.Name()), entry.IsDir(), depth+1)
 		}
 	}
 	for _, root := range roots {

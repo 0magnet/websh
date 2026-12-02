@@ -5,11 +5,13 @@ import (
 	"fmt"
 	"io"
 	"os"
-	"path/filepath"
+	slashpath "path"
 	"sort"
 	"strconv"
 	"strings"
 	"time"
+
+	humanize "github.com/dustin/go-humanize"
 
 	"github.com/0magnet/afero"
 	"github.com/0magnet/sh/v3/expand"
@@ -105,8 +107,8 @@ var ownApplets = map[string]bool{
 // program, and a stand-in applet gives way to the program of its name on the
 // PATH.
 func (s *Shell) runsApplet(hc interp.HandlerContext, name0 string) (applet, bool) {
-	a, ok := applets[filepath.Base(name0)]
-	if s.appletsLeftOut[filepath.Base(name0)] {
+	a, ok := applets[slashpath.Base(name0)]
+	if s.appletsLeftOut[slashpath.Base(name0)] {
 		return a, false
 	}
 	if !ok || !s.native {
@@ -149,10 +151,10 @@ func parseFlags(args []string) (flags map[byte]bool, rest []string) {
 }
 
 func resolveArg(hc *interp.HandlerContext, path string) string {
-	if filepath.IsAbs(path) {
-		return filepath.Clean(path)
+	if slashpath.IsAbs(path) {
+		return slashpath.Clean(path)
 	}
-	return filepath.Join(hc.Dir, path)
+	return slashpath.Join(hc.Dir, path)
 }
 
 func runLs(ctx context.Context, s *Shell, hc *interp.HandlerContext, args []string) int {
@@ -163,6 +165,9 @@ func runLs(ctx context.Context, s *Shell, hc *interp.HandlerContext, args []stri
 	var stringer ls.Stringer = ls.NameStringer{}
 	if flags['l'] {
 		stringer = ls.LongStringer{Human: flags['h'], Name: ls.NameStringer{}}
+		if s.longListingOwner != "" {
+			stringer = longListingFixed{owner: s.longListingOwner, human: flags['h']}
+		}
 	}
 	code := 0
 	for _, arg := range rest {
@@ -188,7 +193,7 @@ func runLs(ctx context.Context, s *Shell, hc *interp.HandlerContext, args []stri
 			if !flags['a'] && strings.HasPrefix(fi.Name(), ".") {
 				continue
 			}
-			name := stringer.FileString(ls.FromOSFileInfo(filepath.Join(path, fi.Name()), fi))
+			name := stringer.FileString(ls.FromOSFileInfo(slashpath.Join(path, fi.Name()), fi))
 			if fi.IsDir() && !flags['l'] {
 				name += "/"
 			}
@@ -317,7 +322,7 @@ func copyAny(s *Shell, src, dst string, recursive bool) error {
 	if !info.IsDir() {
 		// copying into a directory keeps the base name
 		if di, err := s.FS.Stat(dst); err == nil && di.IsDir() {
-			dst = filepath.Join(dst, filepath.Base(src))
+			dst = slashpath.Join(dst, slashpath.Base(src))
 		}
 		return copyFile(s, src, dst)
 	}
@@ -332,7 +337,7 @@ func copyAny(s *Shell, src, dst string, recursive bool) error {
 		return err
 	}
 	for _, fi := range infos {
-		if err := copyAny(s, filepath.Join(src, fi.Name()), filepath.Join(dst, fi.Name()), true); err != nil {
+		if err := copyAny(s, slashpath.Join(src, fi.Name()), slashpath.Join(dst, fi.Name()), true); err != nil {
 			return err
 		}
 	}
@@ -365,7 +370,7 @@ func runMv(ctx context.Context, s *Shell, hc *interp.HandlerContext, args []stri
 		src := resolveArg(hc, arg)
 		target := dst
 		if di, err := s.FS.Stat(dst); err == nil && di.IsDir() {
-			target = filepath.Join(dst, filepath.Base(src))
+			target = slashpath.Join(dst, slashpath.Base(src))
 		}
 		if err := s.FS.Rename(src, target); err != nil {
 			return fail(hc, "mv", err)
@@ -475,7 +480,7 @@ func runTree(ctx context.Context, s *Shell, hc *interp.HandlerContext, args []st
 			}
 			fprintln(hc.Stdout, prefix+connector+fi.Name())
 			if fi.IsDir() {
-				if err := walk(filepath.Join(dir, fi.Name()), prefix+childPrefix); err != nil {
+				if err := walk(slashpath.Join(dir, fi.Name()), prefix+childPrefix); err != nil {
 					return err
 				}
 			}
@@ -493,7 +498,7 @@ func runDirname(ctx context.Context, s *Shell, hc *interp.HandlerContext, args [
 		fprintln(hc.Stderr, "dirname: missing operand")
 		return 1
 	}
-	fprintln(hc.Stdout, filepath.Dir(args[0]))
+	fprintln(hc.Stdout, slashpath.Dir(args[0]))
 	return 0
 }
 
@@ -606,4 +611,20 @@ func (s *Shell) now() time.Time {
 		return s.clock()
 	}
 	return time.Now()
+}
+
+// longListingFixed is ls -l with one owner and group for every file and the
+// modification time in UTC, so the listing reads nothing of the host.
+type longListingFixed struct {
+	owner string
+	human bool
+}
+
+// FileString formats fi as the ls -l line of u-root's ls.LongStringer.
+func (listing longListingFixed) FileString(fi ls.FileInfo) string {
+	size := strconv.FormatInt(fi.Size, 10)
+	if listing.human {
+		size = humanize.Bytes(uint64(max(fi.Size, 0)))
+	}
+	return strings.Join([]string{fi.Mode.String(), listing.owner, listing.owner, size, fi.MTime.UTC().Format("Jan _2 15:04"), fi.Name}, "\t")
 }
