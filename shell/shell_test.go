@@ -142,6 +142,11 @@ func TestLsLong(t *testing.T) {
 	if !strings.Contains(got, "motd") || !strings.Contains(got, "-rw-") {
 		t.Fatalf("got %q", got)
 	}
+	// A file with no owner (in-memory, in the browser) is listed as the
+	// shell's user, never as u-root's unknown uid 4294967295.
+	if strings.Contains(got, "4294967295") {
+		t.Fatalf("owner: got %q", got)
+	}
 }
 
 func TestVarsAndSubstitution(t *testing.T) {
