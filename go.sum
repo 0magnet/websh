@@ -6,8 +6,8 @@ github.com/0magnet/calvin v0.0.1-0.20261202204712-d5f13fc85265 h1:RXxUAh7bwcB9ur
 github.com/0magnet/calvin v0.0.1-0.20261202204712-d5f13fc85265/go.mod h1:NgtFuv3PPjzAG9qwGYG3IkOlR0mWcJkGKFAzrRsIRKQ=
 github.com/0magnet/seat v0.0.0-20261123110925-c4459967b4de h1:EPmJ37q9TqIddLutyRqXIgkcJJo5xOFDwanmLag62qA=
 github.com/0magnet/seat v0.0.0-20261123110925-c4459967b4de/go.mod h1:2qiBD+X0CtKF8jH4bFzncggipDQlsIRzNbtWAYS/01Q=
-github.com/0magnet/winbox-go v0.0.1-0.20261202205821-e268184cfc65 h1:2+evJtFxw/Hf95nV869TYhSGGLw/BFytJ5AcYaTYy30=
-github.com/0magnet/winbox-go v0.0.1-0.20261202205821-e268184cfc65/go.mod h1:s9Nehhn/H8DjKNCl/ObWSKO/NFv9MnT1Xb4ljkcdZF8=
+github.com/0magnet/winbox-go v0.0.1-0.20261202205908-4ad732ca8e93 h1:+73N80y9PtuQqt+8qYwmnKh7osCXGXY2e9ciTvhfxXM=
+github.com/0magnet/winbox-go v0.0.1-0.20261202205908-4ad732ca8e93/go.mod h1:s9Nehhn/H8DjKNCl/ObWSKO/NFv9MnT1Xb4ljkcdZF8=
 github.com/0magnet/wisp v0.0.0-20261123111726-3f9b5e8027cd h1:LctGEIKM4Qff1JBJcwQDI3eluHTEBY74GgOg7FjVJBY=
 github.com/0magnet/wisp v0.0.0-20261123111726-3f9b5e8027cd/go.mod h1:DFVQpj5kjjD6p5poH6R6AFtFgZJ39F9crldcDUWBPWc=
 github.com/0magnet/xterm-go v0.0.1-0.20261123110635-ef9c274ca8f7 h1:Sj7vKvk4Vi/z1aIhwL9R/g78pdHtMBusRYxt3fvF0mc=
