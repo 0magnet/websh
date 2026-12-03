@@ -12,6 +12,7 @@ package main
 
 import (
 	"context"
+	"errors"
 	"strconv"
 	"sync"
 	"syscall/js"
@@ -29,7 +30,15 @@ func main() {
 
 	// Restore the filesystem before the shell opens on it.
 	vfs := afero.NewMemMapFs()
-	storage, serr := openStorage()
+	var (
+		storage *idbStorage
+		serr    error
+	)
+	if web.PersistenceOff() {
+		serr = errors.New("persistence off")
+	} else {
+		storage, serr = openStorage()
+	}
 	persisted := false
 	if serr == nil {
 		if n, err := storage.loadAll(vfs); err == nil {
