@@ -76,3 +76,33 @@ jobs:
           # merely mentions it in prose silently skips every workflow.
           git commit -m 'docs: rebuild the browser demo [skip ci]'
           git push
+
+  # What Pages now serves, for itch.io, pushed with butler. Skipped without
+  # the BUTLER_API_KEY secret. The bot's docs commit does not start workflows.
+  itch:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    concurrency:
+      group: itch
+      cancel-in-progress: false
+    env:
+      BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+    steps:
+      - if: env.BUTLER_API_KEY != ''
+        uses: actions/checkout@v5
+        with:
+          ref: main
+      - name: build the itch bundle
+        if: env.BUTLER_API_KEY != ''
+        run: scripts/itch.sh "$RUNNER_TEMP/itch"
+      - name: install butler
+        if: env.BUTLER_API_KEY != ''
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/butler.zip" https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default
+          unzip -o "$RUNNER_TEMP/butler.zip" -d "$RUNNER_TEMP/butler"
+          chmod +x "$RUNNER_TEMP/butler/butler"
+      - name: push to itch
+        if: env.BUTLER_API_KEY != ''
+        run: '"$RUNNER_TEMP/butler/butler" push "$RUNNER_TEMP/itch" magnetosphere/websh:html --userversion "$(git rev-parse --short HEAD)"'
