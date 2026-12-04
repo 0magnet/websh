@@ -25,8 +25,8 @@ import (
 
 	"github.com/0magnet/afero"
 	xterm "github.com/0magnet/xterm-go"
-	"mvdan.cc/sh/v3/expand"
 	"github.com/0magnet/xterm-go/vt"
+	"mvdan.cc/sh/v3/expand"
 
 	"github.com/0magnet/websh/shell"
 )
