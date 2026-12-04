@@ -86,6 +86,15 @@ func main() {
 		"install -l",
 		"ls /opt/wasm",
 		"hello",
+		"mkdir -p /disk",
+		"install -d /disk -n ondisk http://example.invalid/hello.wasm.gz",
+		"ls -a /disk",
+		"ondisk fromdisk",
+		"install -l --verify",
+		"rm /disk/ondisk",
+		"install -l",
+		"ondisk gone",
+		"uninstall ondisk",
 	} {
 		out.Reset()
 		switch line {

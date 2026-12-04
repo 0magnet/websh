@@ -93,7 +93,13 @@ func TestInstallUnderNode(t *testing.T) {
 		`(?m)^\$ hello stdin\nchild ran with \["stdin"\]\nstdin: terminal$`,
 		`(?m)^\$ echo x \| hello stdin\nchild ran with \["stdin"\]\nstdin: pipe$`,
 		`(?m)^\$ uninstall hello\n+\$ install -l\n+\$ ls /opt/wasm\n+\$ hello\n.*not found`,
-		`(?m)^downloads=5$`,
+		`(?m)^installed /usr/local/bin/ondisk: [0-9.]+ MB in /disk/ondisk, sha256 [0-9a-f]{64}$`,
+		`(?m)^\$ ls -a /disk\n(\.\n\.\.\n)?ondisk\n+\$ ondisk fromdisk`,
+		`(?m)^\$ ondisk fromdisk\nchild ran with \["fromdisk"\]$`,
+		`(?m)^ondisk +[0-9.]+ MB  on disk, verified +http://example.invalid/hello.wasm.gz$`,
+		`(?m)^\$ install -l\nondisk +[0-9.]+ MB  missing, fetched on next run`,
+		`(?m)^\$ ondisk gone\nondisk: /disk/ondisk is missing, using the browser store\nfetching http://example.invalid/hello.wasm.gz\n(.*MB\n)?child ran with \["gone"\]$`,
+		`(?m)^downloads=7$`,
 	} {
 		if !regexp.MustCompile(want).MatchString(got) {
 			t.Errorf("no match for %s in:\n%s", want, got)
