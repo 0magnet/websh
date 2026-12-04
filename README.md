@@ -40,6 +40,7 @@ The interpreter, userland and filesystem run in an environment upstream doesn't 
 - **A pager**: `less`/`more` (space/b page, j/k line, g/G ends, q quits)
 - **The browser console, in the shell**: `js 'document.title'` evaluates JavaScript in the page (promises awaited, objects printed as JSON) and `logs` reads captured `console.*` output — `-f` to follow, `-e` for errors only, `-n N`, `-c` to clear. Pipe it: `logs -e -p | wc -l`
 - **Browser superpowers**: `curl` (fetch, CORS applies), `nc` (WebSocket netcat), `download` (vfs file → your Downloads), `upload` (file picker → vfs), `pbcopy`/`pbpaste` (system clipboard)
+- **Installed programs**: `install URL` fetches a wasm program (gzip or not) into the browser's program store, beside the filesystem rather than in it, and writes a small link to it in `/usr/local/bin`. The link runs like any program on the PATH, compiled from the store, with no download after a reload. `sha256=HEX` pins what is accepted, `-n NAME` names it, `install -l` lists, `uninstall NAME` removes. An embedder can route the download through a proxy with `Shell.HTTPClient`.
 - Line editing: **tab completion** (commands and paths), history (↑/↓), cursor movement (←/→, Ctrl+A/E), kill (Ctrl+U/K/W), Ctrl+C cancels running commands (`sleep 30` → `^C`), Ctrl+L clears. A line longer than the terminal wraps, and editing works across the wrap: the editor knows the width and the prompt's width, and a resized terminal is taken to have reflowed the line
 - **A startup file**: see [~/.webshrc](#webshrc)
 

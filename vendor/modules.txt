@@ -3,8 +3,9 @@
 github.com/0magnet/afero
 github.com/0magnet/afero/internal/common
 github.com/0magnet/afero/mem
-# github.com/0magnet/bottle v0.0.1-0.20261128194400-933074d2002b
+# github.com/0magnet/bottle v0.0.1-0.20261204014903-ec9c3a9bae5a
 ## explicit; go 1.24
+github.com/0magnet/bottle
 github.com/0magnet/bottle/proc
 # github.com/0magnet/calvin v0.0.1-0.20261202204712-d5f13fc85265
 ## explicit; go 1.26.0
