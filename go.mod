@@ -4,7 +4,7 @@ go 1.27.0
 
 require (
 	github.com/0magnet/afero v1.15.1-0.20261003211811-482680d00992
-	github.com/0magnet/bottle v0.0.1-0.20261204014903-ec9c3a9bae5a
+	github.com/0magnet/bottle v0.0.1-0.20261204021256-be1e37790308
 	github.com/0magnet/calvin v0.0.1-0.20261202204712-d5f13fc85265
 	github.com/0magnet/seat v0.0.0-20261123110925-c4459967b4de
 	github.com/0magnet/winbox-go v0.0.1-0.20261202205908-4ad732ca8e93

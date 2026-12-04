@@ -3,7 +3,7 @@ package shell
 import "testing"
 
 func TestProgramLinkRoundTrip(t *testing.T) {
-	l := programLink{URL: "http://pk.skynet:8080/crush.wasm.gz", SHA256: "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef", Size: 34251971, Gzip: true}
+	l := programLink{URL: "http://pk.skynet:8080/crush.wasm.gz", SHA256: "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef", Size: 34251971, Wasm: 210269173, Gzip: true}
 	got, ok := programLinkParse([]byte(l.String() + "anything after the first line\n"))
 	if !ok || got != l {
 		t.Fatalf("parse(%q) = %+v, %v", l.String(), got, ok)

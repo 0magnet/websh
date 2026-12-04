@@ -77,17 +77,26 @@ func TestInstallUnderNode(t *testing.T) {
 	got := string(b)
 	for _, want := range []string{
 		`(?m)^installed /usr/local/bin/hello: [0-9.]+ MB, sha256 [0-9a-f]{64}$`,
+		`(?m)^the browser has not agreed to keep stored programs`,
 		`(?m)^child ran with \["one" "two"\]$`,
 		`(?m)^child ran with \["again"\]$`,
 		`(?m)^install: sha256 is [0-9a-f]{64}, want 0{64}$`,
 		`(?m)^install: not a wasm program`,
-		`(?m)^hello +[0-9.]+ MB  stored +http://example.invalid/hello.wasm.gz$`,
-		`(?m)^\$ uninstall hello\n+\$ install -l\n+\$ hello\n.*not found`,
-		`(?m)^\$ forget\n+\$ hello refetched\nfetching http://example.invalid/hello.wasm.gz\nchild ran with \["refetched"\]$`,
-		`(?m)^downloads=4$`,
+		`(?m)^hello +[0-9.]+ MB  verified +http://example.invalid/hello.wasm.gz$`,
+		`(?m)^\$ #mount\nerr=<nil>\n+\$ ls /opt/wasm\nhello\n`,
+		`(?m)^child ran with \["mounted"\]$`,
+		`(?m)^\$ #forget\nerr=<nil>\n+\$ ls /opt/wasm\n+\$ install -l\nhello +[0-9.]+ MB  fetched on next run`,
+		`(?m)^\$ hello refetched\nfetching http://example.invalid/hello.wasm.gz\nchild ran with \["refetched"\]$`,
+		`(?m)^hello: CORRUPT, dropped from the store$`,
+		`(?m)^\$ hello repaired\nfetching http://example.invalid/hello.wasm.gz\nchild ran with \["repaired"\]$`,
+		`(?m)^\$ uninstall hello\n+\$ install -l\n+\$ ls /opt/wasm\n+\$ hello\n.*not found`,
+		`(?m)^downloads=5$`,
 	} {
 		if !regexp.MustCompile(want).MatchString(got) {
 			t.Errorf("no match for %s in:\n%s", want, got)
 		}
+	}
+	if m := regexp.MustCompile(`(?m)^child size=([0-9]+)$`).FindStringSubmatch(got); m == nil || !strings.Contains(got, "$ wc -c < /opt/wasm/hello\n"+m[1]+"\n") {
+		t.Errorf("the mount did not read the whole module:\n%s", got)
 	}
 }
