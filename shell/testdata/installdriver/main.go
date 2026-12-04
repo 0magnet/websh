@@ -79,6 +79,9 @@ func main() {
 		"#corrupt",
 		"install --verify hello",
 		"hello repaired",
+		"#tty",
+		"hello stdin",
+		"echo x | hello stdin",
 		"uninstall hello",
 		"install -l",
 		"ls /opt/wasm",
@@ -97,6 +100,12 @@ func main() {
 			// Other bytes under the program's key.
 			_, err := proc.StorePut(key, strings.NewReader("junk"), false)
 			fmt.Printf("$ %s\nerr=%v\n", line, err)
+			continue
+		case "#tty":
+			// From here the output is the terminal, so programs get a tty.
+			s.Size = func() (int, int) { return 80, 24 }
+			s.IsTerminal = func(w io.Writer) bool { return w == io.Writer(&out) }
+			fmt.Printf("$ %s\n", line)
 			continue
 		}
 		_, _ = s.Run(context.Background(), line)

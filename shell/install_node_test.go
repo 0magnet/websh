@@ -90,6 +90,8 @@ func TestInstallUnderNode(t *testing.T) {
 		`(?m)^\$ hello refetched\nfetching http://example.invalid/hello.wasm.gz\nchild ran with \["refetched"\]$`,
 		`(?m)^hello: CORRUPT, dropped from the store$`,
 		`(?m)^\$ hello repaired\nfetching http://example.invalid/hello.wasm.gz\nchild ran with \["repaired"\]$`,
+		`(?m)^\$ hello stdin\nchild ran with \["stdin"\]\nstdin: terminal$`,
+		`(?m)^\$ echo x \| hello stdin\nchild ran with \["stdin"\]\nstdin: pipe$`,
 		`(?m)^\$ uninstall hello\n+\$ install -l\n+\$ ls /opt/wasm\n+\$ hello\n.*not found`,
 		`(?m)^downloads=5$`,
 	} {
