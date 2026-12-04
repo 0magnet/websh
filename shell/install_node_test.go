@@ -78,6 +78,7 @@ func TestInstallUnderNode(t *testing.T) {
 	for _, want := range []string{
 		`(?m)^installed /usr/local/bin/hello: [0-9.]+ MB, sha256 [0-9a-f]{64}$`,
 		`(?m)^the browser has not agreed to keep stored programs`,
+		`(?m)^\$ which hello\n/usr/local/bin/hello$`,
 		`(?m)^child ran with \["one" "two"\]$`,
 		`(?m)^child ran with \["again"\]$`,
 		`(?m)^install: sha256 is [0-9a-f]{64}, want 0{64}$`,

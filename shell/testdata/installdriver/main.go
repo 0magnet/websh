@@ -62,6 +62,7 @@ func main() {
 	var key string
 	for _, line := range []string{
 		"install http://example.invalid/hello.wasm.gz",
+		"which hello",
 		"hello one two",
 		"hello again",
 		"install -n bad http://example.invalid/hello.wasm.gz sha256=0000000000000000000000000000000000000000000000000000000000000000",
