@@ -20,7 +20,7 @@ github.com/0magnet/winbox-go
 # github.com/0magnet/wisp v0.0.0-20261123111726-3f9b5e8027cd
 ## explicit; go 1.26.4
 github.com/0magnet/wisp
-# github.com/0magnet/xterm-go v0.0.1-0.20261204230000-7d078ff6fd00
+# github.com/0magnet/xterm-go v0.0.1-0.20261204230106-4893855c23a6
 ## explicit; go 1.24
 github.com/0magnet/xterm-go
 github.com/0magnet/xterm-go/vt
@@ -35,7 +35,7 @@ github.com/benhoyt/goawk/parser
 # github.com/charmbracelet/colorprofile v0.4.3
 ## explicit; go 1.25.0
 github.com/charmbracelet/colorprofile
-# github.com/charmbracelet/ultraviolet v0.0.0-20261203123114-9eea7fdaf975
+# github.com/charmbracelet/ultraviolet v0.0.0-20261204153200-39a299002c94
 ## explicit; go 1.26.0
 github.com/charmbracelet/ultraviolet
 github.com/charmbracelet/ultraviolet/screen
@@ -136,7 +136,7 @@ github.com/unixshells/vt-go
 # github.com/xo/terminfo v1.3.1
 ## explicit; go 1.25
 github.com/xo/terminfo
-# golang.org/x/crypto v0.59.0
+# golang.org/x/crypto v0.60.0
 ## explicit; go 1.26.0
 golang.org/x/crypto/blowfish
 golang.org/x/crypto/chacha20

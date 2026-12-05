@@ -9,7 +9,7 @@ require (
 	github.com/0magnet/seat v0.0.0-20261123110925-c4459967b4de
 	github.com/0magnet/winbox-go v0.0.1-0.20261202205908-4ad732ca8e93
 	github.com/0magnet/wisp v0.0.0-20261123111726-3f9b5e8027cd
-	github.com/0magnet/xterm-go v0.0.1-0.20261204230000-7d078ff6fd00
+	github.com/0magnet/xterm-go v0.0.1-0.20261204230106-4893855c23a6
 	github.com/benhoyt/goawk v1.32.0
 	github.com/coder/websocket v1.8.15
 	github.com/creack/pty v1.1.24
@@ -21,7 +21,7 @@ require (
 	github.com/u-root/u-root v0.16.1-0.20261202061034-b65ce18830e6
 	github.com/unixshells/mosh-go v0.5.2
 	github.com/unixshells/vt-go v0.2.0
-	golang.org/x/crypto v0.59.0
+	golang.org/x/crypto v0.60.0
 	golang.org/x/sys v0.50.0
 	golang.org/x/term v0.48.0
 	mvdan.cc/sh/v3 v3.15.0
@@ -29,7 +29,7 @@ require (
 
 require (
 	github.com/charmbracelet/colorprofile v0.4.3 // indirect
-	github.com/charmbracelet/ultraviolet v0.0.0-20261203123114-9eea7fdaf975 // indirect
+	github.com/charmbracelet/ultraviolet v0.0.0-20261204153200-39a299002c94 // indirect
 	github.com/charmbracelet/x/ansi v0.12.0 // indirect
 	github.com/charmbracelet/x/exp/ordered v0.1.0 // indirect
 	github.com/charmbracelet/x/term v0.2.2 // indirect
