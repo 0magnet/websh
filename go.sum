@@ -8,8 +8,8 @@ github.com/0magnet/seat v0.0.0-20261123110925-c4459967b4de h1:EPmJ37q9TqIddLutyR
 github.com/0magnet/seat v0.0.0-20261123110925-c4459967b4de/go.mod h1:2qiBD+X0CtKF8jH4bFzncggipDQlsIRzNbtWAYS/01Q=
 github.com/0magnet/winbox-go v0.0.1-0.20261202205908-4ad732ca8e93 h1:+73N80y9PtuQqt+8qYwmnKh7osCXGXY2e9ciTvhfxXM=
 github.com/0magnet/winbox-go v0.0.1-0.20261202205908-4ad732ca8e93/go.mod h1:s9Nehhn/H8DjKNCl/ObWSKO/NFv9MnT1Xb4ljkcdZF8=
-github.com/0magnet/wisp v0.0.0-20261123111726-3f9b5e8027cd h1:LctGEIKM4Qff1JBJcwQDI3eluHTEBY74GgOg7FjVJBY=
-github.com/0magnet/wisp v0.0.0-20261123111726-3f9b5e8027cd/go.mod h1:DFVQpj5kjjD6p5poH6R6AFtFgZJ39F9crldcDUWBPWc=
+github.com/0magnet/wisp v0.0.0-20261207171400-4675e7fdfd99 h1:9oyCHjOp9OWqwyyqGIaAinfdQeNkb2UlvGZW5BRkmMQ=
+github.com/0magnet/wisp v0.0.0-20261207171400-4675e7fdfd99/go.mod h1:Bhn6i7zFw0UuqRGIncIvEow07qOBslIumvfhP1uz6vs=
 github.com/0magnet/xterm-go v0.0.1-0.20261204230106-4893855c23a6 h1:/HRVqpxGFzvPRI1PDMejDrNqM3a98hJYAAzH8gsIwpg=
 github.com/0magnet/xterm-go v0.0.1-0.20261204230106-4893855c23a6/go.mod h1:W6c6ofSTsxXuQEr1rSZ3qmfOj5a3LGB3uLQBL0/TiKc=
 github.com/benhoyt/goawk v1.32.0 h1:CK/mnBxGsNqX8hdghPIctl2aGIcwfnhT6sv+9M/bY7w=
@@ -32,8 +32,8 @@ github.com/clipperhouse/displaywidth v0.11.0 h1:lBc6kY44VFw+TDx4I8opi/EtL9m20WSE
 github.com/clipperhouse/displaywidth v0.11.0/go.mod h1:bkrFNkf81G8HyVqmKGxsPufD3JhNl3dSqnGhOoSD/o0=
 github.com/clipperhouse/uax29/v2 v2.7.0 h1:+gs4oBZ2gPfVrKPthwbMzWZDaAFPGYK72F0NJv2v7Vk=
 github.com/clipperhouse/uax29/v2 v2.7.0/go.mod h1:EFJ2TJMRUaplDxHKj1qAEhCtQPW2tJSwu5BF98AuoVM=
-github.com/coder/websocket v1.8.15 h1:6B2JPeOGlpff2Uz6vOEH1Vzpi0iUz20A+lPVhPHtNUA=
-github.com/coder/websocket v1.8.15/go.mod h1:NX3SzP+inril6yawo5CQXx8+fk145lPDC6pumgx0mVg=
+github.com/coder/websocket v1.8.16 h1:3u7G2/C4IF5ncN2CgWFzJDxi6r2YcAkrH4iuhW9Ufwo=
+github.com/coder/websocket v1.8.16/go.mod h1:slZlZ2RCpBuY7SoXP2ua+STdhFHqyi8S9HbNrP06H18=
 github.com/cpuguy83/go-md2man/v2 v2.0.1/go.mod h1:tgQtvFlXSQOSOSIRvRPT7W67SCa46tRHOmNcaadrF8o=
 github.com/cpuguy83/go-md2man/v2 v2.0.6/go.mod h1:oOW0eioCTA6cOiMLiUPZOpcVxMig6NIQQ7OS05n1F4g=
 github.com/creack/pty v1.1.24 h1:bJrF4RRfyJnbTJqzRLHzcGaZK1NeM5kTC9jGgovnR1s=
