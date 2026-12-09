@@ -5,10 +5,10 @@ go 1.27.0
 require (
 	github.com/0magnet/afero v1.15.1-0.20261003211811-482680d00992
 	github.com/0magnet/bottle v0.0.1-0.20261204170620-754a3da38e36
-	github.com/0magnet/calvin v0.0.1-0.20261202204712-d5f13fc85265
+	github.com/0magnet/calvin v0.0.1-0.20261209190639-8ddf7a030c9a
 	github.com/0magnet/seat v0.0.0-20261123110925-c4459967b4de
-	github.com/0magnet/winbox-go v0.0.1-0.20261202205908-4ad732ca8e93
-	github.com/0magnet/wisp v0.0.0-20261207171400-4675e7fdfd99
+	github.com/0magnet/winbox-go v0.0.1-0.20261209190817-762628519ad4
+	github.com/0magnet/wisp v0.0.0-20261209190820-ac4d618abf8a
 	github.com/0magnet/xterm-go v0.0.1-0.20261204230106-4893855c23a6
 	github.com/benhoyt/goawk v1.32.0
 	github.com/coder/websocket v1.8.16
@@ -16,14 +16,14 @@ require (
 	github.com/dustin/go-humanize v1.1.0
 	github.com/gdamore/tcell/v3 v3.6.0
 	github.com/itchyny/gojq v0.12.20
-	github.com/mattn/go-runewidth v0.0.31
+	github.com/mattn/go-runewidth v0.0.32
 	github.com/spf13/cobra v1.10.2
 	github.com/u-root/u-root v0.16.1-0.20261202061034-b65ce18830e6
 	github.com/unixshells/mosh-go v0.5.2
 	github.com/unixshells/vt-go v0.2.0
-	golang.org/x/crypto v0.60.0
-	golang.org/x/sys v0.50.0
-	golang.org/x/term v0.48.0
+	golang.org/x/crypto v0.61.0
+	golang.org/x/sys v0.51.0
+	golang.org/x/term v0.49.0
 	mvdan.cc/sh/v3 v3.15.0
 )
 
@@ -49,7 +49,7 @@ require (
 	github.com/rivo/uniseg v0.4.7 // indirect
 	github.com/spf13/pflag v1.1.0 // indirect
 	github.com/xo/terminfo v1.3.1 // indirect
-	golang.org/x/net v0.63.0 // indirect
+	golang.org/x/net v0.65.0 // indirect
 	golang.org/x/sync v0.25.0 // indirect
-	golang.org/x/text v0.44.0 // indirect
+	golang.org/x/text v0.45.0 // indirect
 )
