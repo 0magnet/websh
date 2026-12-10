@@ -997,7 +997,10 @@ self.onmessage = async (ev) => {
 					throw new Error(argv[0] + ': a TinyGo program needs cross-origin isolation to run in a worker');
 				}
 				const loader = kind === 'tinygo' ? assets.wasmExecTinyGo : (assets.wasmExecGo || assets.wasmExec);
-				const msg = { sab, fsPort, mod, argv: argv.slice(), env, cwd, stdinFd: stdinR, assets: Object.assign({}, assets, { wasmExec: loader }) };
+				// The worker runs from a blob: URL, which cannot resolve a relative path.
+				const absolute = (u) => (u && globalThis.location ? new URL(u, globalThis.location.href).href : u);
+				const msg = { sab, fsPort, mod, argv: argv.slice(), env, cwd, stdinFd: stdinR,
+					assets: { fsbridge: absolute(assets.fsbridge), wasmExec: absolute(loader) } };
 				w.postMessage(msg, fsPort ? [fsPort] : []);
 			} catch (e) {
 				myStdio.stderr(new TextEncoder().encode('proc: ' + ((e && e.message) || e) + '\n'));
