@@ -1,7 +1,7 @@
 github.com/0magnet/afero v1.15.1-0.20261003211811-482680d00992 h1:pZAOYtc0bq6O2bND5d/QRt9k1rctn24XrEJocleRqAw=
 github.com/0magnet/afero v1.15.1-0.20261003211811-482680d00992/go.mod h1:NSftFi+9304TBnW2Le6Vd3q19YrVL3CbErMOMDmPxmU=
-github.com/0magnet/bottle v0.0.1-0.20261210163505-d1e5996816f3 h1:PgK4CD4cscK6f/7RKJk2Ul7jaCnETrdfrmBHD2n9PrU=
-github.com/0magnet/bottle v0.0.1-0.20261210163505-d1e5996816f3/go.mod h1:02z8sWzqF3QH4SjMxnx5bnysFUqsw9CdUTtIj+CIxkw=
+github.com/0magnet/bottle v0.0.1-0.20261210171325-9462206cff50 h1:Pnd9wvZd8MhMwZRemfahJJE/8LykPLFeC9NMjxRw02c=
+github.com/0magnet/bottle v0.0.1-0.20261210171325-9462206cff50/go.mod h1:02z8sWzqF3QH4SjMxnx5bnysFUqsw9CdUTtIj+CIxkw=
 github.com/0magnet/calvin v0.0.1-0.20261209190639-8ddf7a030c9a h1:PQqmLJhqdNtUoPmQIcGsBvRij8mCubbR5Y8CwVsgwG0=
 github.com/0magnet/calvin v0.0.1-0.20261209190639-8ddf7a030c9a/go.mod h1:14giSX+Gl0QaGAFGuYXOP4OUufbXkW9CDmZdhKei4rI=
 github.com/0magnet/seat v0.0.0-20261123110925-c4459967b4de h1:EPmJ37q9TqIddLutyRqXIgkcJJo5xOFDwanmLag62qA=
