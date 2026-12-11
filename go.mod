@@ -16,7 +16,7 @@ require (
 	github.com/dustin/go-humanize v1.1.0
 	github.com/gdamore/tcell/v3 v3.6.0
 	github.com/itchyny/gojq v0.12.20
-	github.com/mattn/go-runewidth v0.0.32
+	github.com/mattn/go-runewidth v0.0.33
 	github.com/spf13/cobra v1.10.2
 	github.com/u-root/u-root v0.16.1-0.20261202061034-b65ce18830e6
 	github.com/unixshells/mosh-go v0.5.2
