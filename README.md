@@ -175,8 +175,8 @@ cells and as an image (kitty's graphics, which websh and kitty both draw), a
 shipped slider that drives the program's cells while the arrow keys drive the
 slider, the page's title and address (each demo page has a link of its own),
 media, and the mirror a screen reader is given. It is one program for every
-terminal: run it from websh's filesystem (`cmd/progdemo`, the js/wasm build), or run
-`websh progdemo` natively in kitty, in a plain terminal, or over ssh into websh, where the remote rules
+terminal: run it from websh's filesystem (`cmd/progdemo` built for js/wasm), or run
+`go run ./cmd/progdemo` natively in kitty, in a plain terminal, or over ssh into websh, where the remote rules
 show. `childtty` gives it the same probe and events natively, on `/dev/tty`.
 
 ```sh
@@ -224,10 +224,10 @@ widget/inside/   for Go running as a shipped widget: talk to the program
 childtty/        a program's terminal as a tcell Tty, under bottle's proc
 cmd/ttydemo/     demo program; cmd/wasmwidget is the widget it ships
 main.go, commands/  the native `websh` command: the shell on this terminal,
-                   progdemo, progcheck
+                   progcheck
 console/         websh on a terminal: raw prompt, cooked commands, Ctrl+C
 progcheck/       reports what any terminal answers, progressive or not (cmd/progcheck: js/wasm main)
-progdemo/        the protocol demo (cmd/progdemo: js/wasm main)
+progdemo/        the protocol demo (cmd/progdemo: native and js/wasm main)
 shell/           pure Go, natively testable (go test ./shell/):
   shell.go         interp.Runner + afero handlers (open/stat/readdir/access/exec)
   applets.go       the userland, written against afero

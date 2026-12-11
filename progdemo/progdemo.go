@@ -2,7 +2,7 @@
 // beside what the same program does where the host cannot. It is one
 // program, built for a desktop and for the browser alike:
 //
-//	go run . progdemo                                          # a desktop terminal, or ssh into websh
+//	go run ./cmd/progdemo                                     # a desktop terminal, or ssh into websh
 //	tinygo build -target wasm -o progdemo.wasm ./cmd/progdemo  # the same, as a js/wasm main  # run from websh's filesystem
 //
 // It asks its terminal what it offers (childtty, progressive.Probe) and then

@@ -16,7 +16,6 @@ import (
 
 	"github.com/0magnet/websh/console"
 	"github.com/0magnet/websh/progcheck"
-	"github.com/0magnet/websh/progdemo"
 )
 
 var command string
@@ -79,17 +78,6 @@ func init() {
 	// As in bash, flags end at the script: what follows it is its own.
 	RootCmd.Flags().SetInterspersed(false)
 	RootCmd.AddCommand(
-		&cobra.Command{
-			Use:   "progdemo",
-			Short: "show what a progressive terminal program can do",
-			Long: "progdemo shows what a progressive terminal program can do, each thing\n" +
-				"beside what the same program does where the host cannot. It asks its\n" +
-				"terminal what it offers and shows six pages. Run it in a desktop\n" +
-				"terminal, or over ssh into websh. Tab or 1-6 change page, q quits.",
-			Args:         cobra.NoArgs,
-			SilenceUsage: true,
-			RunE:         func(*cobra.Command, []string) error { return progdemo.Run() },
-		},
 		&cobra.Command{
 			Use:   "progcheck",
 			Short: "report what the terminal it runs in can do",
