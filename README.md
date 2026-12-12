@@ -20,7 +20,7 @@ Three Go libraries composed into one wasm binary:
 - **[mvdan/sh](https://github.com/mvdan/sh)** — the shell language, a real Bash/POSIX interpreter: pipes, redirections, globbing, functions, heredocs, command substitution, arithmetic, control flow.
 - **[0magnet/u-root](https://github.com/0magnet/u-root)** — pure-Go userland utilities (currently `pkg/ls` for long-listing format; more as the fork grows js support).
 
-Plus **[0magnet/afero](https://github.com/0magnet/afero)** (an [afero](https://github.com/spf13/afero) fork) providing the filesystem: an in-memory fs wired into the interpreter's open/stat/readdir/access handlers, **persisted to IndexedDB** — your files survive page reloads (`reset-fs` wipes).
+Plus **[0magnet/afero](https://github.com/0magnet/afero)** (an [afero](https://github.com/spf13/afero) fork) wired into the interpreter's open/stat/readdir/access handlers, over **[0magnet/bottle](https://github.com/0magnet/bottle)'s jsfs**: the page's in-memory filesystem, the same one programs run from it see, **saved to IndexedDB** by `jsfs.persist`, so your files survive page reloads (`reset-fs` wipes). Without jsfs on the page the shell falls back to a private in-memory filesystem.
 
 ## Why forks
 
@@ -48,7 +48,7 @@ The interpreter, userland and filesystem run in an environment upstream doesn't 
 user@websh:~$ curl -s https://api.github.com/repos/0magnet/websh | jq -r .description
 bash in your browser: xterm-go + a Go shell interpreter + IndexedDB filesystem, all in WebAssembly
 ```
-- Persistence: the filesystem diffs+flushes to IndexedDB after every command
+- Persistence: bottle's `jsfs.persist` saves the filesystem to IndexedDB shortly after each change and when the page is hidden
 
 ## ssh
 
@@ -214,7 +214,7 @@ Run it in [progterm](https://github.com/0magnet/progterm) (`progterm --shell web
 ## Architecture
 
 ```
-cmd/websh/       js/wasm entry: terminal wiring, prompt, IndexedDB persistence
+cmd/websh/       js/wasm entry: terminal wiring, prompt, choosing the filesystem
 web/             the host (js/wasm): session, the OSC 7337 protocol, placements,
                    key bar, file drop, screen reader mode
 progressive/     the program side, pure Go: Probe, Filter, Place, Ship, Font,

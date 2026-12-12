@@ -1,23 +1,19 @@
 //go:build js && wasm
 
 // websh: a bash-like shell running entirely in the browser —
-// mvdan.cc/sh interpreting over an in-memory filesystem,
+// mvdan.cc/sh interpreting over bottle's in-page filesystem,
 // displayed by an xterm-go terminal.
 //
 // Almost nothing is left here. The terminal, the line editor and the command
 // loop are web.NewSession; what remains is this program's own concerns —
-// restoring the filesystem from IndexedDB, flushing it back after each command,
-// and the applets that only make sense in a browser.
+// choosing the filesystem and the applets that only make sense in a browser.
 package main
 
 import (
 	"context"
-	"errors"
 	"strconv"
-	"sync"
 	"syscall/js"
 
-	"github.com/0magnet/afero"
 	"github.com/0magnet/seat"
 	"mvdan.cc/sh/v3/interp"
 
@@ -29,55 +25,18 @@ func main() {
 	container := js.Global().Get("document").Call("getElementById", "terminal")
 
 	// Restore the filesystem before the shell opens on it.
-	vfs := afero.NewMemMapFs()
-	var (
-		storage *idbStorage
-		serr    error
-	)
-	if web.PersistenceOff() {
-		serr = errors.New("persistence off")
-	} else {
-		storage, serr = openStorage()
-	}
-	persisted := false
-	if serr == nil {
-		if n, err := storage.loadAll(vfs); err == nil {
-			persisted = true
-			if n == 0 {
-				if err := shell.Seed(vfs); err != nil {
-					js.Global().Get("console").Call("error", "failed to seed filesystem: "+err.Error())
-				}
-			}
-		}
-	}
-	if !persisted {
-		if err := shell.Seed(vfs); err != nil {
-			js.Global().Get("console").Call("error", "failed to seed filesystem: "+err.Error())
-		}
-	}
+	vfs, persisted := pageFS()
 
 	registerBrowserApplets()
 
-	var (
-		syncMu sync.Mutex
-		sigs   map[string]fileSig
-	)
 	opt := web.Options{
 		FS:   vfs,
 		Host: "user@websh",
 	}
 	if persisted {
-		sigs = storage.syncFS(vfs, nil) // baseline snapshot, which also persists the seed
-		// Every console flushes the one filesystem they share, one at a time.
-		opt.AfterCommand = func() {
-			syncMu.Lock()
-			defer syncMu.Unlock()
-			sigs = storage.syncFS(vfs, sigs)
-		}
-
 		shell.RegisterApplet("reset-fs", "wipe the persisted filesystem and reload",
 			func(_ context.Context, _ *shell.Shell, hc *interp.HandlerContext, _ []string) int {
-				if err := storage.clear(); err != nil {
+				if err := pageFSClear(); err != nil {
 					shell.Printf(hc.Stderr, "reset-fs: %v\n", err)
 					return 1
 				}
