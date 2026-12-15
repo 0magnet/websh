@@ -76,9 +76,9 @@ func TestInstallUnderNode(t *testing.T) {
 	}
 	got := string(b)
 	for _, want := range []string{
-		`(?m)^installed /usr/local/bin/hello: [0-9.]+ MB, sha256 [0-9a-f]{64}$`,
+		`(?m)^installed /usr/bin/hello: [0-9.]+ MB, sha256 [0-9a-f]{64}$`,
 		`(?m)^the browser has not agreed to keep stored programs`,
-		`(?m)^\$ which hello\n/usr/local/bin/hello$`,
+		`(?m)^\$ which hello\n/usr/bin/hello$`,
 		`(?m)^child ran with \["one" "two"\]$`,
 		`(?m)^child ran with \["again"\]$`,
 		`(?m)^install: sha256 is [0-9a-f]{64}, want 0{64}$`,
@@ -92,14 +92,32 @@ func TestInstallUnderNode(t *testing.T) {
 		`(?m)^\$ hello repaired\nfetching http://example.invalid/hello.wasm.gz\nchild ran with \["repaired"\]$`,
 		`(?m)^\$ hello stdin\nchild ran with \["stdin"\]\nstdin: terminal$`,
 		`(?m)^\$ echo x \| hello stdin\nchild ran with \["stdin"\]\nstdin: pipe$`,
-		`(?m)^\$ uninstall hello\n+\$ install -l\n+\$ ls /opt/wasm\n+\$ hello\n.*not found`,
-		`(?m)^installed /usr/local/bin/ondisk: [0-9.]+ MB in /disk/ondisk, sha256 [0-9a-f]{64}$`,
+		`(?m)^\$ uninstall hello\n+\$ install -l\n(oldprog .*\n)?\n*\$ ls /opt/wasm\n+\$ hello\n.*not found`,
+		`(?m)^installed /usr/bin/ondisk: [0-9.]+ MB in /disk/ondisk, sha256 [0-9a-f]{64}$`,
 		`(?m)^\$ ls -a /disk\n(\.\n\.\.\n)?ondisk\n+\$ ondisk fromdisk`,
 		`(?m)^\$ ondisk fromdisk\nchild ran with \["fromdisk"\]$`,
 		`(?m)^ondisk +[0-9.]+ MB  on disk, verified +http://example.invalid/hello.wasm.gz$`,
-		`(?m)^\$ install -l\nondisk +[0-9.]+ MB  missing, fetched on next run`,
+		`(?m)^\$ install -l\n(oldprog .*\n)?ondisk +[0-9.]+ MB  missing, fetched on next run`,
 		`(?m)^\$ ondisk gone\nondisk: /disk/ondisk is missing, using the browser store\nfetching http://example.invalid/hello.wasm.gz\n(.*MB\n)?child ran with \["gone"\]$`,
-		`(?m)^downloads=7$`,
+		// A link left in /usr/local/bin was moved to /usr/bin.
+		`(?m)^\$ ls /usr/local/bin\n+\$ ls /usr/bin\noldprog\n`,
+		// A package: the tree mounted, its file outside the tree written,
+		// its program linked and run from the tree.
+		`(?m)^fetching greet http://example.invalid/greet-1.0-1-wasm.tar.gz\n(.*MB\n)?installed greet 1.0-1: [0-9.]+ MB, 2 files in /usr/lib/greet, programs greet, sha256 [0-9a-f]{64}$`,
+		`(?m)^\$ greet pkg\nchild ran with \["pkg"\]$`,
+		`(?m)^\$ ls /usr/lib/greet\nbin/?\nshare/?\n`,
+		`(?m)^\$ cat /usr/lib/greet/share/data.txt\ndata in the tree\n`,
+		`(?m)^\$ cat /usr/share/licenses/greet/LICENSE\na license\n`,
+		`(?m)^greet +[0-9.]+ MB  stored +package greet 1\.0-1 in /usr/lib/greet: greet$`,
+		`(?m)^greet +[0-9.]+ MB  on disk, verified, package greet +http://example.invalid/greet.json$`,
+		// Cleared from the store and unmounted, as after a reload: the
+		// program fetches its package again.
+		`(?m)^\$ greet again\npackage greet left the browser store, fetching http://example.invalid/greet.json\nfetching greet .*\n(.*MB\n)?installed greet .*\n(.*\n)?child ran with \["again"\]$`,
+		`(?m)^\$ uninstall greet\nremoved greet 1\.0-1: 1 links, 1 files, /usr/lib/greet\n+\$ greet\n.*not found`,
+		`(?mi)^\$ ls /usr/lib/greet\n.*(no such|not exist)`,
+		`(?mi)^\$ cat /usr/share/licenses/greet/LICENSE\n.*(no such|not exist)`,
+		`(?m)^install: manifest names sha256 [0-9a-f]{64}, want 0{64}$`,
+		`(?m)^downloads=12$`,
 	} {
 		if !regexp.MustCompile(want).MatchString(got) {
 			t.Errorf("no match for %s in:\n%s", want, got)
