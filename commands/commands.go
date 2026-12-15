@@ -32,7 +32,7 @@ var RootCmd = &cobra.Command{
 	SilenceUsage:  true,
 	SilenceErrors: true,
 	RunE: func(c *cobra.Command, args []string) error {
-		var opt console.Options
+		opt := console.Options{HistoryFile: console.HistoryFileDefault()}
 		var code int
 		var err error
 		switch {

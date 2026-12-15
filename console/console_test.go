@@ -23,7 +23,7 @@ import (
 // byte. That takes a process, so the test binary runs itself as one.
 func TestMain(m *testing.M) {
 	if os.Getenv("WEBSH_CONSOLE_CHILD") == "1" {
-		code, err := Run(Options{Host: "test"})
+		code, err := Run(Options{Host: "test", HistoryFile: HistoryFileDefault()})
 		if err != nil {
 			os.Stderr.WriteString(err.Error() + "\n") //nolint:errcheck,gosec // the test reads the exit status
 		}

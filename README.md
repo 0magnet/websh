@@ -196,6 +196,8 @@ export EDITOR=edit
 PS1='\[\e[1;32m\]\u@\h\[\e[0m\]:\[\e[1;34m\]\w\[\e[0m\]\$ '
 ```
 
+On this machine the command history is kept in `$HISTFILE`, else `~/.websh_history`. Each line run is added as it runs and the last 1000 are read at the start, so tabs sharing the file each add their own.
+
 ## On this machine
 
 The same shell runs natively, on the terminal it was started from:
