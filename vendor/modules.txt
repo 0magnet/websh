@@ -14,7 +14,7 @@ github.com/0magnet/calvin/clihelp
 # github.com/0magnet/seat v0.0.0-20261123110925-c4459967b4de
 ## explicit; go 1.26
 github.com/0magnet/seat
-# github.com/0magnet/winbox-go v0.0.1-0.20261216012342-f688cfcae4d1
+# github.com/0magnet/winbox-go v0.0.1-0.20261216160759-cd941b4263a3
 ## explicit; go 1.26.0
 github.com/0magnet/winbox-go
 github.com/0magnet/winbox-go/wm
@@ -36,7 +36,7 @@ github.com/benhoyt/goawk/parser
 # github.com/charmbracelet/colorprofile v0.4.3
 ## explicit; go 1.25.0
 github.com/charmbracelet/colorprofile
-# github.com/charmbracelet/ultraviolet v0.0.0-20261204153200-39a299002c94
+# github.com/charmbracelet/ultraviolet v0.0.0-20261216112014-4a8c41abade1
 ## explicit; go 1.26.0
 github.com/charmbracelet/ultraviolet
 github.com/charmbracelet/ultraviolet/screen
