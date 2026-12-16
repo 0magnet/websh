@@ -3,7 +3,7 @@
 github.com/0magnet/afero
 github.com/0magnet/afero/internal/common
 github.com/0magnet/afero/mem
-# github.com/0magnet/bottle v0.0.1-0.20261215180551-a77c5544f234
+# github.com/0magnet/bottle v0.0.1-0.20261215212404-2f365bc61770
 ## explicit; go 1.24
 github.com/0magnet/bottle
 github.com/0magnet/bottle/proc
@@ -14,7 +14,7 @@ github.com/0magnet/calvin/clihelp
 # github.com/0magnet/seat v0.0.0-20261123110925-c4459967b4de
 ## explicit; go 1.26
 github.com/0magnet/seat
-# github.com/0magnet/winbox-go v0.0.1-0.20261214225638-9c95b10f1c59
+# github.com/0magnet/winbox-go v0.0.1-0.20261216012342-f688cfcae4d1
 ## explicit; go 1.26.0
 github.com/0magnet/winbox-go
 github.com/0magnet/winbox-go/wm
@@ -40,7 +40,7 @@ github.com/charmbracelet/colorprofile
 ## explicit; go 1.26.0
 github.com/charmbracelet/ultraviolet
 github.com/charmbracelet/ultraviolet/screen
-# github.com/charmbracelet/x/ansi v0.12.0
+# github.com/charmbracelet/x/ansi v0.12.1
 ## explicit; go 1.24.2
 github.com/charmbracelet/x/ansi
 github.com/charmbracelet/x/ansi/kitty
@@ -92,7 +92,7 @@ github.com/gdamore/tcell/v3/vt
 # github.com/inconshreveable/mousetrap v1.1.0
 ## explicit; go 1.18
 github.com/inconshreveable/mousetrap
-# github.com/itchyny/gojq v0.12.20
+# github.com/itchyny/gojq v0.12.21
 ## explicit; go 1.24.0
 github.com/itchyny/gojq
 # github.com/itchyny/timefmt-go v0.1.9
@@ -137,7 +137,7 @@ github.com/unixshells/vt-go
 # github.com/xo/terminfo v1.3.1
 ## explicit; go 1.25
 github.com/xo/terminfo
-# golang.org/x/crypto v0.61.0
+# golang.org/x/crypto v0.62.0
 ## explicit; go 1.26.0
 golang.org/x/crypto/blowfish
 golang.org/x/crypto/chacha20
