@@ -7,7 +7,7 @@ require (
 	github.com/0magnet/bottle v0.0.1-0.20261215212404-2f365bc61770
 	github.com/0magnet/calvin v0.0.1-0.20261209190639-8ddf7a030c9a
 	github.com/0magnet/seat v0.0.0-20261123110925-c4459967b4de
-	github.com/0magnet/winbox-go v0.0.1-0.20261219105444-92ceb461527b
+	github.com/0magnet/winbox-go v0.0.1-0.20261220105825-0c41a09911c2
 	github.com/0magnet/wisp v0.0.0-20261218113009-f9381cd5a19e
 	github.com/0magnet/xterm-go v0.0.1-0.20261204230106-4893855c23a6
 	github.com/benhoyt/goawk v1.33.0
