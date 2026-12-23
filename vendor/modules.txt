@@ -14,7 +14,7 @@ github.com/0magnet/calvin/clihelp
 # github.com/0magnet/seat v0.0.0-20261123110925-c4459967b4de
 ## explicit; go 1.26
 github.com/0magnet/seat
-# github.com/0magnet/winbox-go v0.0.1-0.20261222125218-464c8dbe061c
+# github.com/0magnet/winbox-go v0.0.1-0.20261223123002-b48d9e8e1d80
 ## explicit; go 1.26.0
 github.com/0magnet/winbox-go
 github.com/0magnet/winbox-go/wm
@@ -25,7 +25,7 @@ github.com/0magnet/wisp
 ## explicit; go 1.24
 github.com/0magnet/xterm-go
 github.com/0magnet/xterm-go/vt
-# github.com/benhoyt/goawk v1.33.0
+# github.com/benhoyt/goawk v1.34.0
 ## explicit; go 1.20
 github.com/benhoyt/goawk/internal/ast
 github.com/benhoyt/goawk/internal/compiler
