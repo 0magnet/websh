@@ -14,6 +14,9 @@ github.com/0magnet/calvin/clihelp
 # github.com/0magnet/seat v0.0.0-20261123110925-c4459967b4de
 ## explicit; go 1.26
 github.com/0magnet/seat
+# github.com/0magnet/u-root v0.16.1-0.20261223200536-a9545dcd90f3
+## explicit; go 1.27.0
+github.com/0magnet/u-root/pkg/ls
 # github.com/0magnet/winbox-go v0.0.1-0.20261223123002-b48d9e8e1d80
 ## explicit; go 1.26.0
 github.com/0magnet/winbox-go
@@ -125,9 +128,6 @@ github.com/spf13/cobra
 # github.com/spf13/pflag v1.1.0
 ## explicit; go 1.12
 github.com/spf13/pflag
-# github.com/u-root/u-root v0.16.1-0.20261202061034-b65ce18830e6
-## explicit; go 1.27.0
-github.com/u-root/u-root/pkg/ls
 # github.com/unixshells/mosh-go v0.5.2
 ## explicit; go 1.26.0
 github.com/unixshells/mosh-go

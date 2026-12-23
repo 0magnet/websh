@@ -7,6 +7,7 @@ require (
 	github.com/0magnet/bottle v0.0.1-0.20261215212404-2f365bc61770
 	github.com/0magnet/calvin v0.0.1-0.20261209190639-8ddf7a030c9a
 	github.com/0magnet/seat v0.0.0-20261123110925-c4459967b4de
+	github.com/0magnet/u-root v0.16.1-0.20261223200536-a9545dcd90f3
 	github.com/0magnet/winbox-go v0.0.1-0.20261223123002-b48d9e8e1d80
 	github.com/0magnet/wisp v0.0.0-20261218113009-f9381cd5a19e
 	github.com/0magnet/xterm-go v0.0.1-0.20261222043803-6fa4fe1f35f3
@@ -18,7 +19,6 @@ require (
 	github.com/itchyny/gojq v0.12.21
 	github.com/mattn/go-runewidth v0.0.34
 	github.com/spf13/cobra v1.10.2
-	github.com/u-root/u-root v0.16.1-0.20261202061034-b65ce18830e6
 	github.com/unixshells/mosh-go v0.5.2
 	github.com/unixshells/vt-go v0.2.0
 	golang.org/x/crypto v0.62.0
