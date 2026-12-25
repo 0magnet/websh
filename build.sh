@@ -55,9 +55,10 @@ build_demo() {
 }
 
 # The terminal package term embeds: TinyGo for its size, gzipped once here so
-# the server sends it as it is. wasm_exec.js must come from the same TinyGo.
+# the server sends it as it is, and without install, which brings net/http
+# and TLS into a page that never uses it. wasm_exec.js must come from the same TinyGo.
 build_term() {
-	tinygo build -o term/term.wasm -target wasm -no-debug -ldflags "-X github.com/0magnet/websh/web.Version=$(version)" ./cmd/websh-term
+	tinygo build -o term/term.wasm -target wasm -no-debug -tags noinstall -ldflags "-X github.com/0magnet/websh/web.Version=$(version)" ./cmd/websh-term
 	gzip -9 -n -f term/term.wasm
 	cp "$(tinygo env TINYGOROOT)/targets/wasm_exec.js" term/wasm_exec.js
 	chmod 644 term/wasm_exec.js term/term.wasm.gz
