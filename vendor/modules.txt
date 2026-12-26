@@ -17,7 +17,7 @@ github.com/0magnet/seat
 # github.com/0magnet/u-root v0.16.1-0.20261223200536-a9545dcd90f3
 ## explicit; go 1.27.0
 github.com/0magnet/u-root/pkg/ls
-# github.com/0magnet/winbox-go v0.0.1-0.20261225122444-75912f7c076f
+# github.com/0magnet/winbox-go v0.0.1-0.20261226114950-4781ba1ead5d
 ## explicit; go 1.26.0
 github.com/0magnet/winbox-go
 github.com/0magnet/winbox-go/wm
@@ -134,7 +134,7 @@ github.com/unixshells/mosh-go
 # github.com/unixshells/vt-go v0.2.0
 ## explicit; go 1.24.2
 github.com/unixshells/vt-go
-# github.com/xo/terminfo v1.3.1
+# github.com/xo/terminfo v1.3.2
 ## explicit; go 1.25
 github.com/xo/terminfo
 # golang.org/x/crypto v0.62.0

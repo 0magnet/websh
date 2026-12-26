@@ -8,7 +8,7 @@ require (
 	github.com/0magnet/calvin v0.0.1-0.20261209190639-8ddf7a030c9a
 	github.com/0magnet/seat v0.0.0-20261123110925-c4459967b4de
 	github.com/0magnet/u-root v0.16.1-0.20261223200536-a9545dcd90f3
-	github.com/0magnet/winbox-go v0.0.1-0.20261225122444-75912f7c076f
+	github.com/0magnet/winbox-go v0.0.1-0.20261226114950-4781ba1ead5d
 	github.com/0magnet/wisp v0.0.0-20261218113009-f9381cd5a19e
 	github.com/0magnet/xterm-go v0.0.1-0.20261222043803-6fa4fe1f35f3
 	github.com/benhoyt/goawk v1.34.0
@@ -48,7 +48,7 @@ require (
 	github.com/muesli/cancelreader v0.2.2 // indirect
 	github.com/rivo/uniseg v0.4.7 // indirect
 	github.com/spf13/pflag v1.1.0 // indirect
-	github.com/xo/terminfo v1.3.1 // indirect
+	github.com/xo/terminfo v1.3.2 // indirect
 	golang.org/x/net v0.65.0 // indirect
 	golang.org/x/sync v0.25.0 // indirect
 	golang.org/x/text v0.45.0 // indirect
