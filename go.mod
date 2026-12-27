@@ -8,9 +8,9 @@ require (
 	github.com/0magnet/calvin v0.0.1-0.20261209190639-8ddf7a030c9a
 	github.com/0magnet/seat v0.0.0-20261123110925-c4459967b4de
 	github.com/0magnet/u-root v0.16.1-0.20261223200536-a9545dcd90f3
-	github.com/0magnet/winbox-go v0.0.1-0.20261226114950-4781ba1ead5d
+	github.com/0magnet/winbox-go v0.0.1-0.20261227115720-be84fef6b974
 	github.com/0magnet/wisp v0.0.0-20261218113009-f9381cd5a19e
-	github.com/0magnet/xterm-go v0.0.1-0.20261222043803-6fa4fe1f35f3
+	github.com/0magnet/xterm-go v0.0.1-0.20261227102636-f2e36c7e4839
 	github.com/benhoyt/goawk v1.34.0
 	github.com/coder/websocket v1.8.17
 	github.com/creack/pty v1.1.24
