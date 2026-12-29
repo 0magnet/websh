@@ -17,7 +17,7 @@ github.com/0magnet/seat
 # github.com/0magnet/u-root v0.16.1-0.20261223200536-a9545dcd90f3
 ## explicit; go 1.27.0
 github.com/0magnet/u-root/pkg/ls
-# github.com/0magnet/winbox-go v0.0.1-0.20261228143456-ed2b73b421cc
+# github.com/0magnet/winbox-go v0.0.1-0.20261229134504-47874856f67e
 ## explicit; go 1.26.0
 github.com/0magnet/winbox-go
 github.com/0magnet/winbox-go/wm
@@ -39,11 +39,11 @@ github.com/benhoyt/goawk/parser
 # github.com/charmbracelet/colorprofile v0.4.3
 ## explicit; go 1.25.0
 github.com/charmbracelet/colorprofile
-# github.com/charmbracelet/ultraviolet v0.0.0-20261216112014-4a8c41abade1
+# github.com/charmbracelet/ultraviolet v0.0.0-20261229074204-f495e02b24d4
 ## explicit; go 1.26.0
 github.com/charmbracelet/ultraviolet
 github.com/charmbracelet/ultraviolet/screen
-# github.com/charmbracelet/x/ansi v0.12.2
+# github.com/charmbracelet/x/ansi v0.12.4
 ## explicit; go 1.26.0
 github.com/charmbracelet/x/ansi
 github.com/charmbracelet/x/ansi/kitty
