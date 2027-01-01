@@ -8,15 +8,15 @@ require (
 	github.com/0magnet/calvin v0.0.1-0.20261209190639-8ddf7a030c9a
 	github.com/0magnet/seat v0.0.0-20261123110925-c4459967b4de
 	github.com/0magnet/u-root v0.16.1-0.20261223200536-a9545dcd90f3
-	github.com/0magnet/winbox-go v0.0.1-0.20261231131847-97121b0330b3
+	github.com/0magnet/winbox-go v0.0.1-0.20270101134959-5acf23f85849
 	github.com/0magnet/wisp v0.0.0-20261218113009-f9381cd5a19e
 	github.com/0magnet/xterm-go v0.0.1-0.20261227102636-f2e36c7e4839
 	github.com/benhoyt/goawk v1.34.0
 	github.com/coder/websocket v1.8.17
-	github.com/creack/pty v1.1.24
+	github.com/creack/pty v1.1.25
 	github.com/dustin/go-humanize v1.1.0
 	github.com/gdamore/tcell/v3 v3.6.0
-	github.com/itchyny/gojq v0.12.21
+	github.com/itchyny/gojq v0.12.22
 	github.com/mattn/go-runewidth v0.0.34
 	github.com/spf13/cobra v1.10.2
 	github.com/unixshells/mosh-go v0.5.2
