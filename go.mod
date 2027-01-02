@@ -8,7 +8,7 @@ require (
 	github.com/0magnet/calvin v0.0.1-0.20261209190639-8ddf7a030c9a
 	github.com/0magnet/seat v0.0.0-20261123110925-c4459967b4de
 	github.com/0magnet/u-root v0.16.1-0.20261223200536-a9545dcd90f3
-	github.com/0magnet/winbox-go v0.0.1-0.20270101134959-5acf23f85849
+	github.com/0magnet/winbox-go v0.0.1-0.20270102122636-bd8099fff42b
 	github.com/0magnet/wisp v0.0.0-20261218113009-f9381cd5a19e
 	github.com/0magnet/xterm-go v0.0.1-0.20261227102636-f2e36c7e4839
 	github.com/benhoyt/goawk v1.34.0
@@ -29,7 +29,7 @@ require (
 
 require (
 	github.com/charmbracelet/colorprofile v0.4.3 // indirect
-	github.com/charmbracelet/ultraviolet v0.0.0-20261229074204-f495e02b24d4 // indirect
+	github.com/charmbracelet/ultraviolet v0.0.0-20270102062914-c6c7003708e0 // indirect
 	github.com/charmbracelet/x/ansi v0.12.4 // indirect
 	github.com/charmbracelet/x/exp/ordered v0.1.0 // indirect
 	github.com/charmbracelet/x/term v0.2.2 // indirect
